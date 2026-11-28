@@ -76,6 +76,7 @@ Private Sub BuildChart
 	Chart.Title = "Pie"
 	Chart.ShowTitle = True
 	Chart.ChartType = Chart.CHART_PIE
+	Chart.DrawHoleEnabled = False
 	Chart.LegendEnabled = Chart.LEGEND_AUTO
 	'
 	Chart.SliceCornerRadius = 6

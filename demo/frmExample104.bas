@@ -76,6 +76,8 @@ Private Sub BuildChart
 	Chart.Title = "Nightfall Dark: Spend"
 	Chart.ShowTitle = True
 	Chart.ChartType = Chart.CHART_COLUMN
+	Chart.XAxisPosition = Chart.XAXIS_BOTTOM
+	Chart.FitBars = True
 	Chart.LegendEnabled = Chart.LEGEND_AUTO
 	Chart.XTitle = "Period"
 	Chart.YTitle = "Value"

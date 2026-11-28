@@ -82,6 +82,7 @@ Private Sub BuildChart
 	Chart.Title = "Slice leaders"
 	Chart.ShowTitle = True
 	Chart.ChartType = Chart.CHART_PIE
+	Chart.DrawHoleEnabled = False
 	Chart.LegendEnabled = Chart.LEGEND_AUTO
 	Chart.DrawEntryLabels = True
 	Chart.EntryLabelColor = Colors.RGB(51, 65, 85)

@@ -76,6 +76,8 @@ Private Sub BuildChart
 	Chart.Title = "Title and subtitle"
 	Chart.ShowTitle = True
 	Chart.ChartType = Chart.CHART_LINE
+	Chart.XAxisPosition = Chart.XAXIS_BOTTOM
+	Chart.DrawValues = False
 	Chart.LegendEnabled = Chart.LEGEND_AUTO
 	Chart.XTitle = "Fiscal Year"
 	Chart.YTitle = "ARR ($M)"

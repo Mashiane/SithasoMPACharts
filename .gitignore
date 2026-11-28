@@ -1,0 +1,16 @@
+# Do not publish dist/library, dist/tools, or internal test APKs to GitHub
+library/
+tools/
+ChartSmokeTests.apk
+ClinicAppointmentDashboard.apk
+IndependentEnergyDashboard.apk
+
+# In book/, only publish .docx, .epub, and .pdf
+book/*
+!book/*.docx
+!book/*.epub
+!book/*.pdf
+
+# Do not publish skill evals or tests
+skills/evals/
+skills/tests/

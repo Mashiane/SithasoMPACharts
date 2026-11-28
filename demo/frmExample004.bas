@@ -76,6 +76,9 @@ Private Sub BuildChart
 	Chart.Title = "Bar"
 	Chart.ShowTitle = True
 	Chart.ChartType = Chart.CHART_BAR
+	Chart.XAxisPosition = Chart.XAXIS_BOTTOM
+	Chart.FitBars = True
+	Chart.DrawValues = False
 	Chart.XTitle = "Value"
 	Chart.YTitle = "Category"
 	Chart.LegendEnabled = Chart.LEGEND_AUTO

@@ -80,6 +80,8 @@ End Sub
 Private Sub BuildChart
 	Chart.BeginUpdate
 	Chart.ChartType = Chart.CHART_LINE
+	Chart.XAxisPosition = Chart.XAXIS_BOTTOM
+	Chart.DrawValues = False
 	Dim DS0 As Int = Chart.AddDataSet("Revenue", 0)
 	Chart.AddLabels(Array As String("Jan", "Feb", "Mar", "Apr", "May", "Jun"))
 	Chart.AddValues(DS0, Array As Double(12, 19, 15, 28, 24, 35))

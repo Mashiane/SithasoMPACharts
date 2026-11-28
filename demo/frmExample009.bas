@@ -76,6 +76,8 @@ Private Sub BuildChart
 	Chart.Title = "Radar"
 	Chart.ShowTitle = True
 	Chart.ChartType = Chart.CHART_RADAR
+	Chart.DrawValues = False
+	Chart.DrawFilledEnabled = True
 	Chart.LegendEnabled = Chart.LEGEND_AUTO
 '
 	Dim DS0 As Int = Chart.AddDataSet("Product A", 0)

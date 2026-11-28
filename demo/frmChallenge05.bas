@@ -74,6 +74,8 @@ End Sub
 Private Sub BuildChart
 	Chart.BeginUpdate
 	Chart.ChartType = Chart.CHART_LINE
+	Chart.XAxisPosition = Chart.XAXIS_BOTTOM
+	Chart.DrawValues = False
 	Chart.ShowRightAxis = True
 	Chart.YTitle = "Temperature (°C)"
 	Chart.YTitlePosition = Chart.YTITLE_LEFT

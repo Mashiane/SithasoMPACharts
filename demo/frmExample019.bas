@@ -76,6 +76,9 @@ Private Sub BuildChart
 	Chart.Title = "Pill stacked columns"
 	Chart.ShowTitle = True
 	Chart.ChartType = Chart.CHART_COLUMN
+	Chart.XAxisPosition = Chart.XAXIS_BOTTOM
+	Chart.FitBars = True
+	Chart.Animate = True
 	Chart.LegendEnabled = Chart.LEGEND_AUTO
 	Chart.XTitle = "Period"
 	Chart.YTitle = "Value"

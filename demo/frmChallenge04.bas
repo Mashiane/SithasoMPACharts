@@ -74,6 +74,7 @@ End Sub
 Private Sub BuildChart
 	Chart.BeginUpdate
 	Chart.ChartType = Chart.CHART_LINE
+	Chart.XAxisPosition = Chart.XAXIS_BOTTOM
 	Chart.ShowTitle = True
 	Chart.Title = "TITLE ROW → Title"
 	Chart.ShowSubtitle = True

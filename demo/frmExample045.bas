@@ -76,6 +76,9 @@ Private Sub BuildChart
 	Chart.Title = "Rotated labels"
 	Chart.ShowTitle = True
 	Chart.ChartType = Chart.CHART_COLUMN
+	Chart.XAxisPosition = Chart.XAXIS_BOTTOM
+	Chart.FitBars = True
+	Chart.DrawValues = False
 	Chart.LegendEnabled = Chart.LEGEND_AUTO
 	Chart.XTitle = "Month"
 	Chart.YTitle = "Traffic (k)"

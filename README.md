@@ -1,19 +1,56 @@
-# SithasoMPACharts Deployment Distribution
+# SithasoMPACharts
 
-This folder contains the deployment artifacts for **SithasoMPACharts v10.19** (backed by MPAndroidChart 4.0.1):
+**SithasoMPACharts** (`v10.20`) is a native Android charting component for **B4A** (Basic4android), built on [MPAndroidChart 4.0.1](https://github.com/PhilJay/MPAndroidChart).
 
-- [`library/`](./library/) — B4A wrapper library (`SithasoMPACharts.jar`, `SithasoMPACharts.xml`), required `#AdditionalJar` dependencies (`mpChartLib.jar`, `kotlin-stdlib-2.0.21.jar`), and [`PROGUARD.txt`](./library/PROGUARD.txt) keep rules
-- [`demo/`](./demo/) — Complete runnable B4A demo project source (`SithasoMPAChartsDemo.b4a`, 127 example modules `frmExample001`–`frmExample127`, `Files/`, and project-local `Libraries/`)
-- [`SithasoMPAChartsDemo.apk`](./SithasoMPAChartsDemo.apk) — Standalone release APK showcasing **127 interactive examples**
-- [`book/`](./book/) — Complete developer guide (`HTML`, `EPUB`, `DOCX`, `PDF`) using the DataSet API with 127 live emulator screenshots
+It wraps MPAndroidChart in a single permanent B4A custom view (`FrameLayout` host), allowing you to switch chart types at runtime, configure styling in the Visual Designer or code, and supply data using standard B4A arrays, `List`, and `Map` via the DataSet API—with no JSON required.
+
+### Highlights
+- **11 Chart Types**: Line, Area, Column, Horizontal Bar, Pie, Donut, Scatter, Bubble, Radar, Candlestick, Combo, Polar Area (Nightingale Rose), and Radial Progress Rings.
+- **Full B4A API Surface**: `250` Designer properties, `258` runtime properties, `684` methods, `131` constants, and `11` interactive touch/gesture events.
+- **Built-in Styling & Themes**: `7` presets (`Default`, `Nightfall`, `Nightfall Dark`, `Material`, `Pastel`, `Cyberpunk`, `Liberty`), custom palettes, gradients, pill-shaped bars, rounded pie slices, and custom center text/images.
+- **Interactive & Export Ready**: Zoom, pan, fling, programmatic highlighting, limit lines, `28` animation easing modes, realtime streaming, and PNG/JPEG bitmap & gallery export.
 
 ---
 
-## Library Integration for B4A Developers
+## What's Included
 
-1. Copy all `.jar` and `.xml` files from [`dist/library/`](./library/) (`SithasoMPACharts.jar`, `SithasoMPACharts.xml`, `mpChartLib.jar`, `kotlin-stdlib-2.0.21.jar`) into your B4A Additional Libraries folder (e.g. `C:\b4a\libraries`).
-2. In the B4A IDE, refresh the **Libraries Manager** tab and check **SithasoMPACharts**.
-3. Add the required `#AdditionalJar` project attributes to your app's `Main` module:
+| Item | Description |
+| :--- | :--- |
+| [`library/`](./library/) | B4A library (`SithasoMPACharts.jar`, `SithasoMPACharts.xml`), dependencies (`mpChartLib.jar`, `kotlin-stdlib-2.0.21.jar`), and [`PROGUARD.txt`](./library/PROGUARD.txt) keep rules. **SithasoMPACharts is donationware** — certificates of appreciation are welcome via [PayPal](https://paypal.me/anelembanga) |
+| [`demo/`](./demo/) | Complete runnable B4A demo project (`SithasoMPAChartsDemo.b4a`, `frmExample001`–`frmExample127`, `frmChallenge01`–`frmChallenge06`, `Files/`) |
+| [`SithasoMPAChartsDemo.apk`](./SithasoMPAChartsDemo.apk) | Standalone Android demo APK showcasing all **133** examples |
+| [`book/`](./book/) | Developer guide (`EPUB`, `DOCX`, `PDF`) covering the DataSet API with `169` embedded screenshots and diagrams |
+| [`skills/`](./skills/) | Distributable coding-agent skill package (`SKILL.md`) |
+
+---
+
+## Supported Chart Types
+
+Set `Chart.ChartType` using the library constants:
+
+| Constant | Value | Chart Style |
+| :--- | :---: | :--- |
+| `CHART_LINE` | `0` | Line chart (set `DrawFilledEnabled = True` for Area) |
+| `CHART_COLUMN` | `1` | Vertical grouped or stacked column chart |
+| `CHART_BAR` | `2` | Horizontal grouped or stacked bar chart |
+| `CHART_PIE` | `3` | Pie or Donut chart (`IsDonut`, `HoleRadius`, `MaxAngle` for half-donut gauges) |
+| `CHART_SCATTER` | `4` | Scatter plot with configurable marker shapes |
+| `CHART_BUBBLE` | `5` | Bubble chart with sized markers |
+| `CHART_RADAR` | `6` | Radar / spider chart |
+| `CHART_COMBO` | `7` | Multi-layer overlay (bar, line, scatter, bubble, candle) |
+| `CHART_CANDLE` | `8` | Candlestick / OHLC financial chart |
+| `CHART_POLAR_AREA` | `9` | Polar area / Nightingale rose chart |
+| `CHART_RADIAL` | `10` | Concentric radial gauge / progress rings (`0`–`100` per series) |
+
+---
+
+## Getting Started (B4A Integration)
+
+### 1. Install the Library
+Copy all `.jar` and `.xml` files from [`library/`](./library/) (`SithasoMPACharts.jar`, `SithasoMPACharts.xml`, `mpChartLib.jar`, `kotlin-stdlib-2.0.21.jar`) into your B4A **Additional Libraries** folder (e.g. `C:\b4a\libraries`), then refresh the **Libraries Manager** tab in the B4A IDE and select **SithasoMPACharts**.
+
+### 2. Add Required Project Attributes
+MPAndroidChart is distributed locally rather than through `b4a_remote`, so add `#AdditionalJar` attributes to your `Main` module:
 
 ```basic
 #Region Project Attributes
@@ -22,8 +59,8 @@ This folder contains the deployment artifacts for **SithasoMPACharts v10.19** (b
 #End Region
 ```
 
-4. For minified release builds (R8/ProGuard), add the rules in [`dist/library/PROGUARD.txt`](./library/PROGUARD.txt) to your project's `proguard-user.conf`.
-5. Add the view in the Visual Designer or create it via code:
+### 3. Quick Start
+Add `SithasoMPACharts` in the Visual Designer or initialize it in code:
 
 ```basic
 Sub Globals
@@ -40,62 +77,85 @@ Sub Activity_Create(FirstTime As Boolean)
     Chart.ShowTitle = True
     Chart.LineMode = Chart.MODE_CUBIC_BEZIER
 
-    Dim S As List
-    S.Initialize
-    S.Add(CreateMap("name": "Visitors", "data": Array(12, 19, 15, 28, 24, 35)))
-
-    Chart.SetData(Array("Jan", "Feb", "Mar", "Apr", "May", "Jun"), S)
+    Dim DS0 As Int = Chart.AddDataSet("Visitors", 0)
+    Chart.AddLabels(Array As String("Jan", "Feb", "Mar", "Apr", "May", "Jun"))
+    Chart.AddValues(DS0, Array As Double(12, 19, 15, 28, 24, 35))
     Chart.EndUpdate
 End Sub
 ```
 
+### 4. Release Builds (R8 / ProGuard)
+B4A invokes wrapper methods reflectively. For minified release builds, include the rules from [`library/PROGUARD.txt`](./library/PROGUARD.txt) in your project's `proguard-user.conf` to prevent `NoSuchMethodError` at runtime.
+
 ---
 
-## Demo APK Details
+## Demo App & Gallery (133 Examples)
+
+[`SithasoMPAChartsDemo.apk`](./SithasoMPAChartsDemo.apk) bundles **127 interactive examples** (`frmExample001`–`frmExample127`) plus **6 book challenge solutions** (`frmChallenge01`–`frmChallenge06`) covering:
+
+- **Core Chart Types**: Line, Area, Column, Horizontal Bar, Pie, Donut, Half Donut Gauge, Nightingale Rose, Polar Area, Scatter, Bubble, Radar, Candlestick, Combo, and Concentric Radial Gauges.
+- **Multi-Series & Layout**: Grouped columns, stacked columns & bars, pill-shaped bars, dual Y-axes, and multi-layer combo charts.
+- **Axes, Grid & Formatting**: Dashed grid lines, axis granularity, `IgnoreZero` filtering, limit lines, rotated labels, currency/unit prefixes & suffixes, thousand separators, and stepped lines.
+- **Themes & Interactivity**: All 7 built-in themes, eased entrance animations (including Bounce), realtime streaming, programmatic highlighting, pill markers, and slice leader lines.
+
+### Installation
+
+**Via ADB:**
+```bash
+adb install -r SithasoMPAChartsDemo.apk
+adb shell am start -n com.sithaso.mpacharts/.main
+```
+
+**Directly on Android:**
+1. Copy or download `SithasoMPAChartsDemo.apk` onto your device.
+2. Open it from your file manager or browser downloads (allow **Install unknown apps** if prompted).
+3. Tap **Install**, then **Open**.
+
+### APK Details
 
 | Property | Value |
 | :--- | :--- |
 | **Filename** | [`SithasoMPAChartsDemo.apk`](./SithasoMPAChartsDemo.apk) |
 | **Package Name** | `com.sithaso.mpacharts` |
 | **Application Label** | `SithasoMPACharts Demo` |
-| **Library Version** | `10.19` |
+| **Library Version** | `10.20` |
 | **App Version Name** | `2.0` (`VersionCode: 1`) |
-| **Build Type** | Release (Obfuscated, debug-key signed) |
-| **File Size** | 1,340,602 bytes (1.28 MB) |
-| **Minimum Android** | Android 6.0 Marshmallow (API 23) |
-| **Target Android** | Android 15 (API 35) |
-| **SHA-256 Checksum** | `53F87D29CDC51BCA6DE38101887E00DCC00B54527ED5F23C656646B88DED1693` |
+| **Build Type** | Standard build (debug-key signed) |
+| **File Size** | 1,369,274 bytes (1.31 MB) |
+| **Minimum / Target SDK** | Android 6.0 (API 23) / Android 15 (API 35) |
+| **SHA-256 Checksum** | `CCDC4E1D7F2FAB613983FBEA4D88325E4BD539FE87499DED58600A42AEBA465B` |
 
 ---
 
-## Demo Installation
+## Documentation, Support & Agent Skill
 
-### Option 1: Install via ADB (Computer)
-Connect your Android device with USB debugging enabled, then run:
-
-```bash
-adb install -r SithasoMPAChartsDemo.apk
-```
-
-To launch immediately:
-```bash
-adb shell am start -n com.sithaso.mpacharts/.main
-```
-
-### Option 2: Direct Install on Android Device
-1. Download `SithasoMPAChartsDemo.apk` directly to your phone or tablet.
-2. Open the downloaded file from your file manager or browser downloads.
-3. If prompted, allow your browser or file manager to **Install unknown apps**.
-4. Tap **Install** and then **Open**.
+- **B4X Forum Thread**: [SithasoMPACharts - a MPAndroidChart 4+ Wrap | B4X Programming Forum](https://www.b4x.com/android/forum/threads/sithasompacharts-a-mpandroidchart-4-wrap.172242/)
+- **Developer Guide ([`book/`](./book/))**: Available in `EPUB`, `DOCX`, and `PDF` formats, covering the DataSet API with `169` embedded screenshots and diagrams.
+- **Coding Agent Skill ([`skills/`](./skills/))**: Copy [`skills/`](./skills/) into your coding agent's skills directory as `sithasompacharts/`. It targets the DataSet API, calls `ResetProperties` before reusing a chart, and aligns with the 133-example demo pack.
 
 ---
 
-## What's in the Demo Gallery (127 Live Examples)
+## Changelog: v10.20 vs v10.19
 
-The demo application opens to a list of 127 interactive examples (`frmExample001`–`frmExample127`) covering:
+API surface expanded from the previous `dist` `10.19` snapshot (`614` methods, `238` runtime properties, `229` Designer properties, `122` constants) to **`10.20`** (`684` methods, `258` runtime properties, `250` Designer properties, `131` constants):
 
-- **Core Chart Types:** Line, Area, Column, Horizontal Bar, Pie, Donut, Half Donut Gauge, Nightingale Rose, Polar Area, Scatter, Bubble, Radar, Candlestick, Combo, and Concentric Radial Gauges/Progress Rings.
-- **Multi-Series & Grouping:** Grouped columns, stacked columns & bars, pill-shaped bars, dual Y-axes, and multi-layer combo charts.
-- **Axes, Grid & Formatting:** Dashed grid lines, axis granularity, `IgnoreZero` filtering, limit lines, rotated labels, currency/unit prefixes & suffixes, thousand separators, and stepped lines.
-- **Interactive Themes & Palettes:** Default, Nightfall, Nightfall Dark, Cyberpunk, Material, Pastel, and Liberty.
-- **Interactions & Animation:** Eased entrance animations (including Bounce), realtime streaming, programmatic highlighting, pill markers, and slice leader lines.
+- **Per-DataSet Configuration & Inspection**: `SetDataSetType`, `GetDataSetType`, `SetDataSetVisible`, `GetDataSetVisible`, `SetDataSetYAxis`, `GetDataSetYAxis`, `SetDataSetName`, `SetDataSetLineWidth`, `SetDataSetLineMode`, `SetDataSetLineStyle`, `SetDataSetDashPattern`, `SetDataSetCubicIntensity`, `SetDataSetPointRadius`, `SetDataSetShowPoints`, `SetDataSetShowValues`, `SetDataSetMarkerShape`, `SetDataSetMarkerFilled`, `SetDataSetFillVisible`, `SetDataSetFillColor`, `SetDataSetFillAlpha`, `SetDataSetFillGradient`, `SetDataSetFillBaseline`, `SetDataSetValueLabelColor`, `SetDataSetValueLabelSize`, `SetDataSetCandleColors`, `SetDataSetHighlightColor`, `SetDataSetHighlightEnabled`.
+- **Chart Control & Animation Methods**: `AnimateValue`, `CenterViewToY`, `RemoveLimitLine`.
+- **New Runtime & Designer Properties (+20 runtime / +21 Designer)**:
+  - **Bars & Axes**: `FitBars`, `YLabelAngle`, `GridLineWidth`, `AxisMinLabels`, `AxisMaxLabels`.
+  - **Pie & Line Points**: `DrawCenterText`, `CircleHoleColor`, `RoundedSlicesReversed`, `AutomaticallyDisableSliceSpacing`, `TransparentCircleClippedToSlices`.
+  - **Candlestick**: `CandleShadowColorSameAsCandle`.
+  - **Highlighting**: `DrawHorizontalHighlightIndicator`, `DrawVerticalHighlightIndicator`, `HighlightColor`, `HighlightLineWidth`, `HorizontalHighlightSpan`, `VerticalHighlightSpan`.
+  - **Viewport & Interaction**: `ClipDataToContent`, `DecimationEnabled`, `PinchZoom`.
+- **New Constants (+9)**:
+  - **Series Types**: `SERIES_DEFAULT`, `SERIES_LINE`, `SERIES_BAR`, `SERIES_SCATTER`, `SERIES_BUBBLE`, `SERIES_CANDLE`.
+  - **Highlight Spans**: `HIGHLIGHT_SPAN_FULL`, `HIGHLIGHT_SPAN_TO_ENTRY`, `HIGHLIGHT_SPAN_FROM_ENTRY`.
+- **Version Metadata**: Updated `@Version(10.20f)` and `GetVersion()` (`"SithasoMPACharts 10.20 / MPAndroidChart 4.0.1"`).
+
+---
+
+## Credits & License
+
+- **MPAndroidChart (`4.0.1`)**: This product includes software developed by **Philipp Jahoda** and the [MPAndroidChart contributors](https://github.com/PhilJay/MPAndroidChart).
+  - Copyright 2014–2026 Philipp Jahoda.
+  - Licensed under the [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0).

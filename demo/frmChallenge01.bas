@@ -74,6 +74,8 @@ End Sub
 Private Sub BuildChart
 	Chart.BeginUpdate
 	Chart.ChartType = Chart.CHART_LINE
+	Chart.XAxisPosition = Chart.XAXIS_BOTTOM
+	Chart.DrawValues = False
 	Dim DS0 As Int = Chart.AddDataSet("Steps", 0)
 	Chart.AddLabels(Array As String("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"))
 	Chart.AddValues(DS0, Array As Double(3200, 4100, 2800, 5500, 6200, 7100, 4800))

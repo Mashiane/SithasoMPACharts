@@ -76,6 +76,8 @@ Private Sub BuildChart
 	Chart.Title = "Cyberpunk: Budget"
 	Chart.ShowTitle = True
 	Chart.ChartType = Chart.CHART_BAR
+	Chart.XAxisPosition = Chart.XAXIS_BOTTOM
+	Chart.FitBars = True
 	Chart.LegendEnabled = Chart.LEGEND_AUTO
 	Chart.XTitle = "Value"
 	Chart.YTitle = "Category"

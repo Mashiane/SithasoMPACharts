@@ -76,6 +76,8 @@ Private Sub BuildChart
 	Chart.Title = "Material: Team profile"
 	Chart.ShowTitle = True
 	Chart.ChartType = Chart.CHART_RADAR
+	Chart.DrawValues = False
+	Chart.DrawFilledEnabled = True
 	Chart.LegendEnabled = Chart.LEGEND_AUTO
 	Chart.ApplyMaterialTheme
 	Chart.TitleBold = True

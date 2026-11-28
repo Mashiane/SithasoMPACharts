@@ -74,6 +74,7 @@ End Sub
 Private Sub BuildChart
 	Chart.BeginUpdate
 	Chart.ChartType = Chart.CHART_RADIAL
+	Chart.DrawValues = False
 	Chart.RingWidth = 16
 	Chart.RingGradient = True
 	Chart.RingLineCap = Chart.RING_CAP_ROUND

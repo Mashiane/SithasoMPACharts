@@ -76,6 +76,8 @@ Private Sub BuildChart
 	Chart.Title = "Single series colors"
 	Chart.ShowTitle = True
 	Chart.ChartType = Chart.CHART_COLUMN
+	Chart.XAxisPosition = Chart.XAXIS_BOTTOM
+	Chart.FitBars = True
 	Chart.LegendEnabled = Chart.LEGEND_AUTO
 	Chart.XTitle = "Browser"
 	Chart.YTitle = "Market Share (%)"

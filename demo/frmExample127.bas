@@ -76,6 +76,8 @@ Private Sub BuildChart
 	Chart.Title = "Radar web"
 	Chart.ShowTitle = True
 	Chart.ChartType = Chart.CHART_RADAR
+	Chart.DrawValues = False
+	Chart.DrawFilledEnabled = True
 	Chart.LegendEnabled = Chart.LEGEND_AUTO
 	Chart.WebLineWidthInner = 3
 	Chart.WebColorInner = Colors.RGB(45, 212, 191)

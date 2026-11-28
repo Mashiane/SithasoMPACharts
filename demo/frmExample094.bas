@@ -1,4 +1,4 @@
-﻿B4A=true
+B4A=true
 Group=Default Group
 ModulesStructureVersion=1
 Type=Activity
@@ -93,6 +93,8 @@ Private Sub BuildChart
 	Chart.TransparentCircleRadius = 0
 	Chart.DrawRoundedSlices = True
 	Chart.SliceSpace = 3
+	Chart.DrawEntryLabels = False
+	Chart.DrawValues = False
 	Chart.CenterText = "44%"
 	Chart.CenterSubtext = "Mobile"
 	Chart.LegendEnabled = Chart.LEGEND_SHOW

@@ -76,6 +76,9 @@ Private Sub BuildChart
 	Chart.Title = "Candle style"
 	Chart.ShowTitle = True
 	Chart.ChartType = Chart.CHART_CANDLE
+	Chart.XAxisPosition = Chart.XAXIS_BOTTOM
+	Chart.CandleDecreasingColor = Colors.RGB(198, 40, 40)
+	Chart.CandleIncreasingColor = Colors.RGB(46, 125, 50)
 	Chart.LegendEnabled = Chart.LEGEND_AUTO
 	Chart.XTitle = "Period"
 	Chart.YTitle = "Value"

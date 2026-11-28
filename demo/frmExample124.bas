@@ -76,6 +76,7 @@ Private Sub BuildChart
 	Chart.Title = "Combo layers"
 	Chart.ShowTitle = True
 	Chart.ChartType = Chart.CHART_COMBO
+	Chart.XAxisPosition = Chart.XAXIS_BOTTOM
 	Chart.LegendEnabled = Chart.LEGEND_AUTO
 	Chart.XTitle = "Period"
 	Chart.YTitle = "Value"

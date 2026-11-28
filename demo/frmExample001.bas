@@ -76,6 +76,8 @@ Private Sub BuildChart
 	Chart.Title = "Line"
 	Chart.ShowTitle = True
 	Chart.ChartType = Chart.CHART_LINE
+	Chart.XAxisPosition = Chart.XAXIS_BOTTOM
+	Chart.DrawValues = False
 	Chart.XTitle = "Period"
 	Chart.YTitle = "Value"
 	Chart.LegendEnabled = Chart.LEGEND_AUTO
