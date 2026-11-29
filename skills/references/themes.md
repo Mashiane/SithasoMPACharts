@@ -1,6 +1,6 @@
 # Themes and visual systems
 
-Scope: SithasoMPACharts v10.19. This reference covers the built-in themes, palette overrides and theme reuse. All data uses the DataSet API.
+Scope: SithasoMPACharts v10.20. This reference covers the built-in themes, palette overrides and theme reuse. All data uses the DataSet API.
 
 ## How theming works
 
@@ -116,7 +116,7 @@ Chart.EndUpdate
 
 ## Evidence
 
-- Java `setTheme`, `getTheme` and the six `Apply*Theme` methods (v10.19).
-- Theme constants and palette values in `SithasoMPACharts.java`.
+- Java `setTheme`, `getTheme` and the six `Apply*Theme` methods (v10.20).
+- Theme constants and `NIGHTFALL_*` palette constants in `SithasoMPACharts.java`.
 - Gallery modules 055–108.
 - `references/complete-api-dictionary.md` for the property types and defaults.

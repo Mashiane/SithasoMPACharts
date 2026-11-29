@@ -15,7 +15,7 @@ For substantial new-chart work, follow references/chart-construction-methodology
 5. Consult the handbook and verified API references for navigation, then verify target-version members against the installed XML.
 6. Inspect a demo only when it provides useful evidence for a specific API pattern or behavior. If used, read the exact module and relevant helper/event subs; do not copy it as the implementation base for an independent-creation task.
 
-The handbook targets v10.19; it is not proof that the user's installed library has the same API.
+The handbook targets v10.20; it is not proof that the user's installed library has the same API.
 
 ## Implementation procedure
 

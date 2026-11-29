@@ -1,9 +1,9 @@
-# DataSet API cookbook (v10.19)
+# DataSet API cookbook (v10.20)
 
 This library uses the **DataSet API** for creating, updating and reading chart data.
 All chart data is created through `AddDataSet`, `AddLabels`, `AddValues`, and the typed entry methods.
 
-Every signature below was verified against the v10.19 XML descriptor.
+Every signature below was verified against the v10.20 XML descriptor.
 
 ## Golden rules
 
@@ -35,15 +35,47 @@ Every signature below was verified against the v10.19 XML descriptor.
 | `AddDataSetEntry` | `(DataSetIndex As Int, XValue As Double, YValue As Double)` | — |
 | `AddDataSetBubble` | `(DataSetIndex As Int, XValue As Double, YValue As Double, SizeValue As Double)` | — |
 | `AddDataSetCandle` | `(DataSetIndex As Int, High As Double, Low As Double, Open As Double, Close As Double)` | — |
+| `AddMapEntries` | `(DataSetIndex As Int, EntriesMap As Map)` | — |
 | `AddBarDataSet` | `(Name As String, Color As Int)` | `Int` DataSetIndex |
 | `AddLineDataSet` | `(Name As String, Color As Int)` | `Int` DataSetIndex |
 | `AddScatterDataSet` | `(Name As String, Color As Int)` | `Int` DataSetIndex |
+| `AddCandleDataSet` | `(Name As String, Color As Int)` | `Int` DataSetIndex |
+| `AddBubbleDataSet` | `(Name As String, Color As Int)` | `Int` DataSetIndex |
+| `AddEntry` | `(X As Float, Y As Float, SeriesIndex As Int)` | — |
+| `AddRealtimeEntry` | `(X As Float, Y As Float, SeriesIndex As Int, MaxVisiblePoints As Float)` | — |
 | `AddRealtimeValue` | `(Value As Float, SeriesIndex As Int, MaxVisiblePoints As Float)` | — |
+| `UpdateEntry` | `(DataSetIndex As Int, EntryIndex As Int, XValue As Double, YValue As Double)` | — |
+| `SetDataSetType` | `(DataSetIndex As Int, SeriesType As Object)` | — |
+| `GetDataSetType` | `(DataSetIndex As Int)` | `String` |
+| `SetDataSetName` | `(DataSetIndex As Int, Name As String)` | — |
+| `SetDataSetVisible` | `(DataSetIndex As Int, Visible As Boolean)` | — |
+| `GetDataSetVisible` | `(DataSetIndex As Int)` | `Boolean` |
 | `SetDataSetColor` | `(DataSetIndex As Int, Color As Int)` | — |
 | `SetDataSetColors` | `(DataSetIndex As Int, Colors As List)` | — |
-| `SetDataSetAxis` | `(DataSetIndex As Int, Axis As String)` | — |
+| `SetDataSetAxis` / `SetDataSetYAxis` | `(DataSetIndex As Int, Axis As String)` | — |
+| `GetDataSetYAxis` | `(DataSetIndex As Int)` | `String` |
 | `SetDataSetShape` | `(DataSetIndex As Int, Shape As Int)` | — |
+| `SetDataSetMarkerShape` | `(DataSetIndex As Int, Shape As Object)` | — |
+| `SetDataSetMarkerFilled` | `(DataSetIndex As Int, Filled As Boolean)` | — |
+| `SetDataSetLineWidth` | `(DataSetIndex As Int, Width As Float)` | — |
+| `SetDataSetPointRadius` | `(DataSetIndex As Int, Radius As Float)` | — |
+| `SetDataSetShowPoints` | `(DataSetIndex As Int, Visible As Boolean)` | — |
+| `SetDataSetShowValues` | `(DataSetIndex As Int, Visible As Boolean)` | — |
+| `SetDataSetValueLabelColor` | `(DataSetIndex As Int, Color As Int)` | — |
+| `SetDataSetValueLabelSize` | `(DataSetIndex As Int, Size As Float)` | — |
+| `SetDataSetFillVisible` | `(DataSetIndex As Int, Visible As Boolean)` | — |
+| `SetDataSetFillColor` | `(DataSetIndex As Int, Color As Int)` | — |
+| `SetDataSetFillAlpha` | `(DataSetIndex As Int, Alpha As Int)` | — |
+| `SetDataSetFillGradient` | `(DataSetIndex As Int, Enabled As Boolean)` | — |
+| `SetDataSetFillBaseline` | `(DataSetIndex As Int, Baseline As Float)` | — |
+| `SetDataSetLineMode` | `(DataSetIndex As Int, Mode As Object)` | — |
+| `SetDataSetCubicIntensity` | `(DataSetIndex As Int, Intensity As Float)` | — |
+| `SetDataSetLineStyle` | `(DataSetIndex As Int, Style As String)` | — |
+| `SetDataSetDashPattern` | `(DataSetIndex As Int, DashLength As Float, GapLength As Float)` | — |
 | `SetDataSetDashed` | `(DataSetIndex As Int, Dashed As Boolean)` | — |
+| `SetDataSetHighlightEnabled` | `(DataSetIndex As Int, Enabled As Boolean)` | — |
+| `SetDataSetHighlightColor` | `(DataSetIndex As Int, Color As Int)` | — |
+| `SetDataSetCandleColors` | `(DataSetIndex As Int, IncreasingColor As Int, DecreasingColor As Int)` | — |
 | `ResetProperties` | `()` | — |
 | `ResetToDefaults` | `()` | — |
 | `ClearValues` | `()` | — |
@@ -51,16 +83,17 @@ Every signature below was verified against the v10.19 XML descriptor.
 | `Refresh` | `()` | — |
 | `BeginUpdate` | `()` | — |
 | `EndUpdate` | `()` | — |
-| `GetSeriesCount` | `()` | `Int` |
+| `GetSeriesCount` / `GetDataSetCount` | `()` | `Int` |
 | `GetLabels` | `()` | `List` |
 | `GetSeriesData` | `(Index As Int)` | `List` |
-| `GetSeriesName` | `(Index As Int)` | `String` |
+| `GetSeriesName` / `GetDataSetName` | `(Index As Int)` | `String` |
+| `GetEntryCount` | `(DataSetIndex As Int)` | `Int` |
+| `GetEntry` | `(DataSetIndex As Int, EntryIndex As Int)` | `Object` |
 | `RemoveSeries` | `(Index As Int)` | — |
 | `RemoveEntry` | `(SeriesIndex As Int, EntryIndex As Int)` | — |
 | `RemoveDataSet` | `(Index As Int)` | — |
 
-`SetDataSetAxis` accepts `"left"` or `"right"`. `SetDataSetShape` accepts the
-`SHAPE_*` constants. `SetDataSetDashed` toggles a dashed line for that series.
+`SetDataSetAxis` / `SetDataSetYAxis` accept `"left"` or `"right"`. `SetDataSetType` accepts `"BAR"`, `"LINE"`, `"SCATTER"`, `"CANDLE"`, `"BUBBLE"`, or `SERIES_*` / `CHART_*` constants. `SetDataSetShape` / `SetDataSetMarkerShape` accept `SHAPE_*` constants (or shape names). `SetDataSetLineStyle` accepts `"SOLID"`, `"DASHED"`, or `"DOTTED"`. Note: `SetDataSetShowValues` is honored on cartesian/pie charts, while `CHART_RADAR` currently uses chart-wide `DrawValues`.
 
 ## Data shape by chart type
 
@@ -84,6 +117,8 @@ For scatter and bubble data, initialize the `List` and add typed entries in **as
 ```basic
 Chart.BeginUpdate
 Chart.ChartType = Chart.CHART_LINE
+Chart.XAxisPosition = Chart.XAXIS_BOTTOM
+Chart.DrawValues = False
 Chart.Title = "Monthly revenue"
 Chart.ShowTitle = True
 Chart.XTitle = "Month"
@@ -104,6 +139,8 @@ Area is not a separate chart type: set `Chart.DrawFilledEnabled = True` and opti
 ```basic
 Chart.ChartType = Chart.CHART_COLUMN    ' vertical
 ' Chart.ChartType = Chart.CHART_BAR   ' horizontal
+Chart.XAxisPosition = Chart.XAXIS_BOTTOM
+Chart.FitBars = True                    ' half-bar X padding so edge bars do not clip
 
 Dim DS As Int = Chart.AddDataSet("Share", 0)
 Chart.AddLabels(Array As String("Desktop", "Mobile", "Tablet", "Other"))
@@ -278,7 +315,7 @@ Chart.AddLabels(Array As String("Jan", "Feb", "Mar", "Apr"))
 ```
 
 Optional: `Chart.DrawOrder = "BAR,LINE"` (code-only runtime property) controls layer
-order. `AddScatterDataSet` adds a scatter layer. Label both axes with their units and
+order. `AddScatterDataSet`, `AddCandleDataSet`, and `AddBubbleDataSet` add additional layers. Label both axes with their units and
 do not imply correlation merely because the series overlap.
 
 ### 13. Realtime
@@ -356,11 +393,14 @@ and properties.
 ### 16. Read back and remove
 
 ```basic
-Dim Count As Int = Chart.GetSeriesCount
+Dim Count As Int = Chart.GetSeriesCount        ' or Chart.GetDataSetCount
 Dim Labels As List = Chart.GetLabels
 Dim Values As List = Chart.GetSeriesData(0)
-Dim Name As String = Chart.GetSeriesName(0)
+Dim Name As String = Chart.GetSeriesName(0)    ' or Chart.GetDataSetName(0)
+Dim EntryCount As Int = Chart.GetEntryCount(0)
+Dim Pt As Object = Chart.GetEntry(0, 2)
 
+Chart.UpdateEntry(0, 2, 2, 42.5)               ' update entry 2 in place
 Chart.RemoveEntry(0, 3)     ' remove entry 3 from series 0
 Chart.RemoveSeries(1)       ' remove series 1
 Chart.RemoveDataSet(1)      ' remove dataset 1

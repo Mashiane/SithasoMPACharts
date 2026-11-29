@@ -19,7 +19,7 @@ End Sub
 
 ## Method versus property syntax
 
-The v10.19 XML declares `DisableScroll` and `EnableScroll` as parameterless methods returning `void`, not Boolean properties. Invoke them without assignment:
+The v10.20 XML declares `DisableScroll` and `EnableScroll` as parameterless methods returning `void`, not Boolean properties. Invoke them without assignment:
 
 ```basic
 Chart.DisableScroll
@@ -33,6 +33,8 @@ Do not write `Chart.DisableScroll = True`. The XML element determines B4A syntax
 ```basic
 Chart.BeginUpdate
 Chart.ChartType = Chart.CHART_LINE
+Chart.XAxisPosition = Chart.XAXIS_BOTTOM
+Chart.DrawValues = False
 Dim DS As Int = Chart.AddDataSet("Visitors", 0)
 Chart.AddLabels(Array As String("Jan", "Feb", "Mar"))
 Chart.AddValues(DS, Array As Double(12, 19, 15))
@@ -58,7 +60,7 @@ Chart.AddLabels(Array As String("Q1", "Q2", "Q3", "Q4"))
 
 ## Designer metadata versus runtime property type
 
-`StackLabels` is declared as a `String` in the Visual Designer, but the v10.19 runtime property is typed as `Object` in XML. The Java setter accepts a B4A List, a String array or a comma-separated String; the getter returns a B4A List. This is why the documented pattern below is valid even though the Designer field type is String:
+`StackLabels` is declared as a `String` in the Visual Designer, but the v10.20 runtime property is typed as `Object` in XML. The Java setter accepts a B4A List, a String array or a comma-separated String; the getter returns a B4A List. This is why the documented pattern below is valid even though the Designer field type is String:
 
 ```basic
 Chart.StackLabels = Array("Product", "Services")
@@ -172,4 +174,22 @@ The `ChartPage.bas` gallery and the smoke-test harness call `ResetProperties` be
 reused chart, so settings never leak between examples. The standalone `frmExample*.bas`
 activities each create a fresh chart and do not need it.
 
-The supplied XML is the authoritative API evidence for this v10.19 installation. Check the target installation's own XML/version before assuming the same methods or semantics exist in another release.
+## Limit lines, in-place entry updates, and image export (v10.20)
+
+```basic
+' Configurable limit line corner placement and removal
+Chart.LimitLinePosition = Chart.LIMIT_LINE_POS_LEFT_TOP
+Chart.AddLimitLine("Target", 25, Colors.RGB(46, 125, 50), 2, False)
+Chart.AddLimitLinePosition("Warn", 15, Colors.RGB(255, 152, 0), 1.5, True, Chart.LIMIT_LINE_POS_RIGHT_BOTTOM)
+Chart.RemoveLimitLine("Warn")
+
+' Bulk X/Y map population and in-place entry updates
+Chart.AddMapEntries(DS, CreateMap("0": 12, "1": 19, "2": 15))
+Chart.UpdateEntry(DS, 1, 1, 24)
+
+' Export and open in viewer
+Dim SavedPath As String = Chart.SaveToDownloads("sales_chart.png")
+If SavedPath <> "" Then Chart.ViewImage(SavedPath)
+```
+
+The supplied XML is the authoritative API evidence for this v10.20 installation. Check the target installation's own XML/version before assuming the same methods or semantics exist in another release.

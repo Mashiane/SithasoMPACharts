@@ -1,6 +1,6 @@
 # Axes, labels and formatting
 
-Scope: SithasoMPACharts v10.19. This reference covers cartesian axes, number/label formatting, grid chrome, limit lines and dual axes. All data uses the DataSet API.
+Scope: SithasoMPACharts v10.20. This reference covers cartesian axes, number/label formatting, grid chrome, limit lines and dual axes. All data uses the DataSet API.
 
 ## Axis model
 
@@ -19,6 +19,7 @@ Useful position constants:
 | X axis position | `XAXIS_BOTTOM`, `XAXIS_TOP`, `XAXIS_BOTH_SIDED`, `XAXIS_TOP_INSIDE`, `XAXIS_BOTTOM_INSIDE` |
 | Y label position | `YLABEL_OUTSIDE`, `YLABEL_INSIDE` |
 | Y title position | `YTITLE_TOP`, `YTITLE_LEFT`, `YTITLE_RIGHT` |
+| Limit line label position | `LIMIT_LINE_POS_LEFT_TOP`, `LIMIT_LINE_POS_LEFT_BOTTOM`, `LIMIT_LINE_POS_RIGHT_TOP`, `LIMIT_LINE_POS_RIGHT_BOTTOM` |
 | Value alignment | `VALUE_ALIGN_LEFT`, `VALUE_ALIGN_CENTER`, `VALUE_ALIGN_RIGHT` |
 
 ## Core axis properties
@@ -32,13 +33,16 @@ Useful position constants:
 | `XAxisPosition` | Int | `XAXIS_*` constant |
 | `ShowRightAxis` | Boolean | Enable the right Y axis |
 | `YLabelPosition` | Int | `YLABEL_OUTSIDE` / `YLABEL_INSIDE` |
+| `YLabelAngle` | Float | Y-axis label rotation angle in degrees (v10.20+) |
 | `AxisMinimum`, `AxisMaximum` | Float | Fixed bounds; leave sentinels for automatic scaling |
 | `AxisGranularity` | Float | Minimum tick interval; `0` = automatic |
 | `GranularityEnabled` | Boolean | Enforce the granularity |
 | `LabelCount` | Int | Requested tick count (2–20; default 6) |
+| `AxisMinLabels`, `AxisMaxLabels` | Int | Automatic axis label count bounds (default `2`–`25`, v10.20+) |
 | `ForceLabels` | Boolean | Force the exact label count |
 | `AvoidFirstLastClipping` | Boolean | Keep the first/last label inside the plot |
 | `XLabelAngle` | Float | Clockwise label rotation; negative rotates counter-clockwise |
+| `FitBars` | Boolean | Half-bar X-axis padding so edge bars are not clipped (v10.20+) |
 | `SpaceTop`, `SpaceBottom` | Float | Headroom above/below the data |
 | `SpaceMin`, `SpaceMax` | Float | Extra space at the axis extrema |
 | `Decimals` | Int | `-1` = automatic, `0–8` = fixed decimals |
@@ -66,7 +70,7 @@ At the default `ValueAngle = 0`, eight or more labels on a narrow column/bar cha
 | Property | Effect |
 |---|---|
 | `DrawGrid`, `DrawXGrid`, `DrawYGrid` | Toggle grid lines |
-| `GridColor` | Grid color |
+| `GridColor`, `GridLineWidth` | Color / Float | Grid color and stroke width in dips (`0.5` default) |
 | `DrawDashedGrid`, `GridDashLength`, `GridDashSpace` | Dashed grid |
 | `DrawAxisLine`, `AxisLineColor`, `AxisLineWidth` | Axis line |
 | `DrawAxisValues` | Axis tick labels |
@@ -74,24 +78,25 @@ At the default `ValueAngle = 0`, eight or more labels on a narrow column/bar cha
 | `DrawGridBackground`, `GridBackgroundColor` | Plot background |
 | `DrawBorders`, `BorderColor`, `BorderWidth` | Plot border |
 | `ExtraLeftOffset`, `ExtraTopOffset`, `ExtraRightOffset`, `ExtraBottomOffset` | Chart chrome offsets |
-| `ClipValuesToContent` | Clip values to the plot area |
+| `ClipValuesToContent`, `ClipDataToContent` | Clip value labels (`False`) or drawn data (`True`) to plot area |
 | `KeepPositionOnRotation` | Preserve viewport across rotation |
 
 `SetExtraOffsets(Left, Top, Right, Bottom)` is the method form of the four `Extra*Offset` properties.
 
 ## Limit lines
 
-`AddLimitLine(Label, Value, Color, LineWidth, Dashed)` adds a threshold line to the Y axis. `ClearLimitLines` removes all of them. `DrawLimitLinesBehindData` controls layering. `ResetProperties` also clears custom limit lines.
+`AddLimitLine(Label, Value, Color, LineWidth, Dashed)` adds a threshold line to the primary Y axis using `LimitLinePosition` (default `LIMIT_LINE_POS_RIGHT_TOP`). `AddLimitLinePosition(Label, Value, Color, LineWidth, Dashed, Position)` sets the label corner per line using `LIMIT_LINE_POS_LEFT_TOP`, `LIMIT_LINE_POS_LEFT_BOTTOM`, `LIMIT_LINE_POS_RIGHT_TOP`, or `LIMIT_LINE_POS_RIGHT_BOTTOM` (v10.20+). `RemoveLimitLine(Label)` removes matching lines by label, and `ClearLimitLines` removes all of them. `DrawLimitLinesBehindData` controls layering. `ResetProperties` also clears custom limit lines.
 
 ```basic
 Chart.BeginUpdate
+Chart.LimitLinePosition = Chart.LIMIT_LINE_POS_LEFT_TOP
 Chart.AddLimitLine("Target", 25, Colors.RGB(46, 125, 50), 2, False)
-Chart.AddLimitLine("Warning", 15, Colors.RGB(255, 152, 0), 1.5, True)
+Chart.AddLimitLinePosition("Warning", 15, Colors.RGB(255, 152, 0), 1.5, True, Chart.LIMIT_LINE_POS_RIGHT_BOTTOM)
 Chart.DrawLimitLinesBehindData = True
 Chart.EndUpdate
 ```
 
-**Label placement:** `LimitLinePosition` controls the default label position. It accepts `LIMIT_LINE_POS_LEFT_TOP`, `LIMIT_LINE_POS_LEFT_BOTTOM`, `LIMIT_LINE_POS_RIGHT_TOP` or `LIMIT_LINE_POS_RIGHT_BOTTOM`; the default is `LIMIT_LINE_POS_LEFT_TOP`. `AddLimitLinePosition(...)` overrides the position for one line. If text collides, pass an empty label and state the threshold in the subtitle or axis title. `ValueAngle` rotates data labels but does not move limit-line text.
+**Label placement:** if a limit-line label collides with the last data-point value label at `RIGHT_TOP`, switch `LimitLinePosition` (or pass a `LIMIT_LINE_POS_LEFT_*` constant to `AddLimitLinePosition`), or pass an empty label and state the threshold in the subtitle or axis title.
 
 ## Recipes
 
@@ -100,6 +105,7 @@ Chart.EndUpdate
 ```basic
 Chart.BeginUpdate
 Chart.ChartType = Chart.CHART_COLUMN
+Chart.XAxisPosition = Chart.XAXIS_BOTTOM
 Chart.Decimals = 1
 Chart.ThousandSeparator = True
 Chart.AxisPrefix = "R "
@@ -151,6 +157,8 @@ Use `ValueAngle`, not `XLabelAngle`, when the numeric labels on the data points 
 
 ```basic
 Chart.ChartType = Chart.CHART_LINE
+Chart.XAxisPosition = Chart.XAXIS_BOTTOM
+Chart.DrawValues = False
 Chart.ShowRightAxis = True
 Chart.YTitle = "Temperature (°C)"
 
@@ -164,7 +172,7 @@ Chart.AddLabels(Array As String("Mon", "Tue", "Wed", "Thu", "Fri"))
 
 Both units must be labeled. Do not place unrelated scales on two axes merely to make the lines overlap; the visual correlation is otherwise misleading.
 
-**v10.19 dual-axis limitation:** the wrapper exposes one `YTitle` and one shared `AxisPrefix`/`AxisSuffix` formatter, and it applies the same `AxisMinimum`/`AxisMaximum` values to both Y axes. Independent right-axis labels and independent scales are therefore not available through the documented properties. If both units must be labeled independently, two aligned single-scale charts are usually clearer than a dual-axis chart. Verify this against the target XML before promising independent axis labels.
+**v10.20 dual-axis limitation:** the wrapper exposes one `YTitle` and one shared `AxisPrefix`/`AxisSuffix` formatter, and it applies the same `AxisMinimum`/`AxisMaximum` values to both Y axes. Independent right-axis labels and independent scales are therefore not available through the documented properties. If both units must be labeled independently, two aligned single-scale charts are usually clearer than a dual-axis chart. Verify this against the target XML before promising independent axis labels.
 
 ### Axis chrome
 
@@ -195,9 +203,9 @@ Chart.EndUpdate
 - **Time labels:** supply ordered category labels (for example `"24:00"` style strings); the wrapper does not expose a date formatter.
 - **Pie/radial/radar:** cartesian axis properties are not the primary way to format their labels; use their value-label/slice properties.
 - **Limit lines:** `ResetProperties` clears them; re-add after a full reset.
-- **Limit-line label collision:** `AddLimitLine` places its label at `RIGHT_TOP`. Use an empty label and put the threshold in the subtitle when the text collides with the last value label.
+- **Limit-line label collision:** `AddLimitLine` defaults to `LIMIT_LINE_POS_RIGHT_TOP`. Set `LimitLinePosition = LIMIT_LINE_POS_LEFT_TOP` (or call `AddLimitLinePosition`) when a right-edge label collides with the last value label, or pass an empty label and put the threshold in the subtitle.
 - **Data labels vs axis labels:** `XLabelAngle` rotates the category axis; `ValueAngle` rotates the numbers drawn on data points. Changing `XLabelAngle` will not fix overlapping value labels.
-- **Label density:** `LabelCount` is a request, not a guarantee. On a narrow phone, fewer labels are usually better.
+- **Label density:** `LabelCount` is a request, not a guarantee (`AxisMinLabels` / `AxisMaxLabels` bound automatic ticks). On a narrow phone, fewer labels are usually better.
 
 ## Demos
 
@@ -214,6 +222,6 @@ Chart.EndUpdate
 ## Evidence
 
 - `references/complete-api-dictionary.md` for property types, defaults and ranges.
-- v10.19 XML for the property and method names.
-- `library/src/main/java/com/sithaso/mpacharts/SithasoMPACharts.java` — `ValueAngle` property, `setValueAngle`, renderer rotation and `AddLimitLine` label position.
+- v10.20 XML for the property and method names.
+- `library/src/main/java/com/sithaso/mpacharts/SithasoMPACharts.java` — `ValueAngle`, `YLabelAngle`, `GridLineWidth`, `AxisMinLabels`, `AxisMaxLabels`, `FitBars`, `ClipDataToContent`, `LimitLinePosition`, `AddLimitLinePosition` and `RemoveLimitLine`.
 - Book Chapter 4 (cartesian recipes) and Chapter 10 (axis chrome, limit lines, offsets).

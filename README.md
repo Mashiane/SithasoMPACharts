@@ -123,7 +123,7 @@ adb shell am start -n com.sithaso.mpacharts/.main
 | **Build Type** | Standard build (debug-key signed) |
 | **File Size** | 1,369,274 bytes (1.31 MB) |
 | **Minimum / Target SDK** | Android 6.0 (API 23) / Android 15 (API 35) |
-| **SHA-256 Checksum** | `CCDC4E1D7F2FAB613983FBEA4D88325E4BD539FE87499DED58600A42AEBA465B` |
+| **SHA-256 Checksum** | `457EFD5E6C17EA8C0E668245F84D3597CAAB5597B8AAC66900885C0F1E59AD82` |
 
 ---
 

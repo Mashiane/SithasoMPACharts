@@ -27,11 +27,11 @@ All chart data is created, updated and read exclusively through the **DataSet AP
 - `AddLabels(Labels)` / `AddLabel(Label)` supply category labels.
 - `AddValues(DataSetIndex, Values)` adds numeric values.
 - Typed entry methods: `AddDataSetEntry` (scatter X,Y), `AddDataSetBubble` (X,Y,Size),
-  `AddDataSetCandle` (High,Low,Open,Close), `AddDataSetStack` (stack segments).
-- Combo layers: `AddBarDataSet`, `AddLineDataSet`, `AddScatterDataSet`.
-- Per-dataset styling: `SetDataSetColor`, `SetDataSetColors`, `SetDataSetAxis`,
-  `SetDataSetShape`, `SetDataSetDashed`.
-- Realtime: `AddRealtimeValue(Value, SeriesIndex, MaxVisiblePoints)`.
+  `AddDataSetCandle` (High,Low,Open,Close), `AddDataSetStack` (stack segments),
+  `AddMapEntries` (map of X→Y entries).
+- Combo layers: `AddBarDataSet`, `AddLineDataSet`, `AddScatterDataSet`, `AddCandleDataSet`, `AddBubbleDataSet`.
+- Per-dataset styling & inspection: `SetDataSetType`, `GetDataSetType`, `SetDataSetName`, `GetDataSetName`, `SetDataSetVisible`, `GetDataSetVisible`, `SetDataSetColor`, `SetDataSetColors`, `SetDataSetAxis` / `SetDataSetYAxis` / `GetDataSetYAxis`, `SetDataSetShape` / `SetDataSetMarkerShape` / `SetDataSetMarkerFilled`, `SetDataSetLineWidth`, `SetDataSetPointRadius`, `SetDataSetShowPoints`, `SetDataSetShowValues`, `SetDataSetValueLabelColor`, `SetDataSetValueLabelSize`, `SetDataSetFillVisible`, `SetDataSetFillColor`, `SetDataSetFillAlpha`, `SetDataSetFillGradient`, `SetDataSetFillBaseline`, `SetDataSetLineMode`, `SetDataSetCubicIntensity`, `SetDataSetLineStyle`, `SetDataSetDashPattern`, `SetDataSetDashed`, `SetDataSetHighlightEnabled`, `SetDataSetHighlightColor`, `SetDataSetCandleColors`.
+- Realtime & in-place entry updates: `AddRealtimeValue(Value, SeriesIndex, MaxVisiblePoints)`, `AddRealtimeEntry(X, Y, SeriesIndex, MaxVisiblePoints)`, `AddEntry(X, Y, SeriesIndex)`, `UpdateEntry(DataSetIndex, EntryIndex, XValue, YValue)`, `GetDataSetCount`, `GetEntryCount`, `GetEntry`.
 - Lifecycle: `BeginUpdate` / `EndUpdate`, `ResetProperties`, `ClearValues`, `ClearData`, `Refresh`.
 
 All data operations use the DataSet API exclusively. See
@@ -65,7 +65,7 @@ See [B4A module structure and syntax](references/b4a-module-structure.md). These
 When a prompt asks you to create or implement a chart, default to a B4A project that the user can open and run, not only an Activity excerpt. Include the project file/main module and chart library setup:
 
 - Enable `sithasompacharts` in the B4A Libraries tab / project configuration.
-- Verify the current repository README and installed library package, then include the documented `#AdditionalJar` directives in the Main module's Project Attributes. The current v10.19 package lists `mpChartLib` and `kotlin-stdlib-2.0.21`.
+- Verify the current repository README and installed library package, then include the documented `#AdditionalJar` directives in the Main module's Project Attributes. The current v10.20 package lists `mpChartLib` and `kotlin-stdlib-2.0.21`.
 - Preserve the correct manifest/API settings from the project instructions.
 - Return only a module excerpt when the user asks for an excerpt or snippet. Label it as an excerpt and list the exact project-level requirements needed to run it.
 
@@ -81,10 +81,10 @@ A successful compile is not proof of a runnable chart: missing chart JARs may le
 ## Source of truth
 
 - Repository: https://github.com/Mashiane/SithasoMPACharts
-- Demo gallery and registration order: demo/SithasoMPAChartsDemo.b4a
-- Working example modules: demo/frmExample001.bas–demo/frmExample127.bas
-- Challenges: demo/frmChallenge01.bas–demo/frmChallenge06.bas
-- Handbook target: v10.19, B4A 12+, MPAndroidChart 4.0.1
+- Demo gallery and registration order: demo/B4A/SithasoMPAChartsDemo.b4a
+- Working example modules: demo/B4A/frmExample001.bas–demo/B4A/frmExample127.bas
+- Challenges: demo/B4A/frmChallenge01.bas–demo/B4A/frmChallenge06.bas
+- Handbook target: v10.20, B4A 12+, MPAndroidChart 4.0.1
 - Current integration instructions: repository README.md and the installed SithasoMPACharts.xml
 
 Authority order for exact implementation:
@@ -93,18 +93,18 @@ Authority order for exact implementation:
 3. Handbook API reference and recipes.
 4. README overview.
 
-The handbook is specifically versioned for v10.19. Check Chart.GetVersion and the installed XML before using version-sensitive properties. Do not assume the current installation matches the book.
+The handbook is specifically versioned for v10.20. Check Chart.GetVersion and the installed XML before using version-sensitive properties. Do not assume the current installation matches the book.
 
 ## Java → B4A XML exposure contract (mandatory)
 
 The Java wrapper source, B4A XML and Designer metadata are related but distinct API layers. Never collapse them into one property count.
 
-For the published v10.19 wrapper:
+For the published v10.20 wrapper:
 
-- Java `@DesignerProperties` contains 230 `@Property(key=...)` declarations in the current workspace wrapper.
-- XML `<designerProperty>` contains the corresponding 230 Visual Designer metadata entries: key, display name, field type, default, list/range and description.
-- XML `<property>` contains 238 B4A property descriptors generated from Java getter/setter pairs. The 230 Designer properties are included here, plus eight code-only runtime properties.
-- XML also contains 614 method entries, 122 fields/constants and 11 events. These are current-wrapper counts; method entries still need classification because B4A hooks and internal methods are not ordinary app APIs.
+- Java `@DesignerProperties` contains 250 `@Property(key=...)` declarations.
+- XML `<designerProperty>` contains the corresponding 250 Visual Designer metadata entries: key, display name, field type, default, list/range and description.
+- XML `<property>` contains 258 B4A property descriptors generated from Java getter/setter pairs. The 250 Designer properties are included here, plus eight code-only runtime properties.
+- XML also contains 684 method entries (including 516 getter/setter accessors, 18 B4A/engine hooks, and 150 application methods), 131 fields/constants and 11 events. Method entries still need classification because B4A hooks and internal methods are not ordinary app APIs.
 
 ### Verifying a Designer property
 
@@ -123,7 +123,7 @@ A property is not complete merely because its Designer metadata exists. Missing 
 
 A Java getter/setter pair can expose a B4A property without a `@DesignerProperties` annotation. Such a member appears as XML `<property>` but not XML `<designerProperty>`; it is settable from Basic code but is not an editable Visual Designer property. Do not report these as missing Designer entries.
 
-The eight code-only properties in v10.19 are `DragOffsetX`, `DragOffsetY`, `DrawHoleEnabled`, `DrawOrder`, `RingCenterImage`, `TouchEnabled`, `VisibleYRangeMin` and `VisibleYRangeMax`.
+The eight code-only properties in v10.20 are `DragOffsetX`, `DragOffsetY`, `DrawHoleEnabled`, `DrawOrder`, `RingCenterImage`, `TouchEnabled`, `VisibleYRangeMin` and `VisibleYRangeMax`.
 
 Three intentional flexible-type cases require source inspection:
 
@@ -143,7 +143,7 @@ Designer metadata must be B4X-valid: `fieldType` must be one of `String`, `Int`,
 - Record the XML class name and version. If the XML and binary/runtime version do not match, mark the API status unresolved rather than assuming compatibility.
 - If a member is absent from the installed XML, do not invent it from MPAndroidChart documentation or Java naming conventions.
 
-For example, `DisableScroll` is a parameterless method in v10.19 XML, not a Boolean property:
+For example, `DisableScroll` is a parameterless method in v10.20 XML, not a Boolean property:
 ```basic
 Chart.DisableScroll
 Chart.EnableScroll
@@ -202,6 +202,8 @@ Sub Activity_Create(FirstTime As Boolean)
     Chart.Title = "Monthly Visitors"
     Chart.ShowTitle = True
     Chart.ChartType = Chart.CHART_LINE
+    Chart.XAxisPosition = Chart.XAXIS_BOTTOM
+    Chart.DrawValues = False
     Chart.XTitle = "Month"
     Chart.YTitle = "Visitors"
     Chart.LegendEnabled = Chart.LEGEND_AUTO
@@ -262,7 +264,8 @@ For Visual Designer placement, add the view in the Designer and declare the gene
 - Machine-readable static checks for all 28 cases: evals/case-checks.json
 - 28-case scoring sheet: evals/scoring-sheet.md
 - Evaluation runner (repository root, not installed with the skill): tools/run_evals.py
-- v10.19 Java / handbook / XML conformance audit: tests/b4a/API-CONFORMANCE-AUDIT-v10.19.md
+- v10.20 Java / handbook / XML conformance audit: tests/b4a/API-CONFORMANCE-AUDIT-v10.20.md
+- v10.19 Java / handbook / XML conformance audit (historical): tests/b4a/API-CONFORMANCE-AUDIT-v10.19.md
 - Static Designer preview mapping patch (v10.19): tests/b4a/patches/Spec-fromProps-preview-fix-v10.19.patch
 - B4A smoke-test project: tests/b4a/ChartSmokeTests.b4a
 - B4A smoke-test execution matrix: tests/b4a/TEST-PLAN.md

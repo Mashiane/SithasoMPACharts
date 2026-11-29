@@ -34,7 +34,7 @@ When the implementation uses Visual Designer properties, audit the full Java-to-
 - Distinguish code-only runtime properties (XML `<property>` with no `<designerProperty>`) from missing Designer properties.
 - Inspect special flexible-type properties such as `StackLabels` and `RingCenterImage`; Designer field type, XML runtime type, Java setter parameter and getter return type may intentionally differ.
 
-For v10.19 the reference counts are 230 Designer properties, 238 runtime XML properties (eight code-only), 122 fields, 614 methods and 11 events. These are audit baselines, not substitutes for checking the target installation.
+For v10.20 the reference counts are 250 Designer properties, 258 runtime XML properties (eight code-only), 131 fields/constants, 684 XML methods (150 application methods) and 11 events. These are audit baselines, not substitutes for checking the target installation.
 
 ### 3. Verify data integrity
 

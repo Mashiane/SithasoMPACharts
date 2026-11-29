@@ -174,7 +174,7 @@ For a portrait chart screen:
 
 When returning complete B4A code or a runnable project, enable the installed
 `sithasompacharts` library and include its documented JAR dependencies in the
-Main module's Project Attributes. For the current v10.19 package, verify the
+Main module's Project Attributes. For the current v10.20 package, verify the
 repository README and installed library, then add:
 
 ```b4x

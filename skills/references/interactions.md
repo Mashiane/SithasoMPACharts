@@ -1,6 +1,6 @@
 # Interactions, gestures and animation
 
-Scope: SithasoMPACharts v10.19. This reference covers selection, touch, zoom/pan, hit testing, animation and realtime lifecycle. All data uses the DataSet API.
+Scope: SithasoMPACharts v10.20. This reference covers selection, touch, zoom/pan, hit testing, animation and realtime lifecycle. All data uses the DataSet API.
 
 ## Event signatures
 
@@ -60,13 +60,16 @@ Chart.EndUpdate
 
 Programmatic highlight draws the marker but **does not raise `ValueSelected`**. If an external panel depends on selection, update it directly.
 
-Related properties: `HighlightFullBar`, `HighlightAlpha`, `MaxHighlightDistance`, `HighlightPerDrag`.
+Related properties: `HighlightFullBar`, `HighlightAlpha`, `HighlightColor`, `HighlightLineWidth`, `DrawHorizontalHighlightIndicator`, `DrawVerticalHighlightIndicator`, `VerticalHighlightSpan`, `HorizontalHighlightSpan` (`HIGHLIGHT_SPAN_FULL`, `HIGHLIGHT_SPAN_TO_ENTRY`, `HIGHLIGHT_SPAN_FROM_ENTRY`), `MaxHighlightDistance`, `HighlightPerDrag`.
+
+Note: setting `DashedHighlightLine = True` enables a dashed vertical highlight line and highlight circle, overriding `HighlightColor`, `HighlightLineWidth`, `DrawHorizontalHighlightIndicator`, and `CircleHoleColor` on line datasets.
 
 ## Touch and gesture configuration
 
 | Property | Meaning |
 |---|---|
-| `AllowZoom` | Enable pinch zoom (Boolean property) |
+| `AllowZoom` | Enable zoom (Boolean property) |
+| `PinchZoom` | Two-finger simultaneous X/Y pinch zoom on cartesian charts (v10.20+) |
 | `DragEnabled` | Enable panning |
 | `DragXEnabled`, `DragYEnabled` | Axis-specific panning |
 | `ScaleXEnabled`, `ScaleYEnabled` | Axis-specific zoom |
@@ -75,6 +78,7 @@ Related properties: `HighlightFullBar`, `HighlightAlpha`, `MaxHighlightDistance`
 | `TouchEnabled` | Master touch switch (code-only runtime property) |
 | `DragDecelerationEnabled`, `DragDecelerationFriction` | Fling momentum |
 | `MaxHighlightDistance` | Tap tolerance in dips |
+| `DecimationEnabled` | Decimate points sharing a pixel column on dense datasets (v10.20+) |
 
 `DisableScroll` and `EnableScroll` are **parameterless methods**, not Boolean properties:
 
@@ -105,10 +109,14 @@ Chart.ResetZoom
 Chart.ZoomToCenter(1.5, 1.0)
 Chart.ZoomAnimated(1.5, 1.0, Chart.Width / 2, Chart.Height / 2, 300)
 
+Chart.MoveViewTo(6, 50)
 Chart.MoveViewToX(6)
 Chart.MoveViewToAnimated(6, 0, 0, 300)          ' Axis 0 = left, 1 = right
 Chart.CenterViewTo(6, 50, 0)
+Chart.CenterViewToY(50, Chart.AXIS_LEFT)
 Chart.SetVisibleXRange(4, 10)
+Chart.SetVisibleXRangeMinimum(2)
+Chart.SetVisibleXRangeMaximum(12)
 Chart.SetVisibleYRange(0, 100, 0)
 Chart.SetScaleMinima(1.0, 1.0)
 ```
@@ -142,6 +150,7 @@ Chart.AnimationEasing = Chart.EASING_EASE_OUT_CUBIC
 - `AnimateXWithEasing(DurationMs, Easing)`, `AnimateYWithEasing`, `AnimateXYWithEasing`, `AnimateXYWithEasings` provide per-axis eased animation.
 - The `EASING_*` constants cover 28 easings.
 - `AnimateDataChange(DurationMs)` re-animates from the previous to the current data.
+- `AnimateValue(DataSetIndex, EntryIndex, ToY, DurationMillis)` animates a single entry's Y value to `ToY` (v10.20+).
 - `StopAnimations` / `IsAnimating` control and inspect state.
 
 For streaming, set `Animate = False`; a per-sample entrance animation competes with touch and wastes frames.
@@ -155,9 +164,13 @@ Dim DS As Int = Chart.AddDataSet("Live sensor", 0)
 
 ' Timer tick:
 Chart.AddRealtimeValue(NewValue, 0, 60)
+' Or with explicit X coordinate:
+' Chart.AddRealtimeEntry(X, Y, 0, 60)
+' Or append without scrolling:
+' Chart.AddEntry(X, Y, 0)
 ```
 
-- `AddRealtimeValue(Value, SeriesIndex, MaxVisiblePoints)` uses a **series index**, not a dataset index.
+- `AddRealtimeValue(Value, SeriesIndex, MaxVisiblePoints)` and `AddRealtimeEntry(X, Y, SeriesIndex, MaxVisiblePoints)` use a **series index**, not a dataset index. `UpdateEntry(DataSetIndex, EntryIndex, XValue, YValue)` updates an existing entry in place.
 - Bound `MaxVisiblePoints` and the retained history.
 - Stop the timer in `Activity_Pause`; do not leave it running in the background.
 - `ClearValues` clears values in place and keeps the configuration.
@@ -185,6 +198,6 @@ Chart.AddRealtimeValue(NewValue, 0, 60)
 
 ## Evidence
 
-- v10.19 XML event declarations and method signatures.
+- v10.20 XML event declarations and method signatures.
 - Book Chapter 9 (selection, gestures, realtime) and Chapter 10 (offsets, performance).
 - `references/complete-api-dictionary.md` for property types and defaults.

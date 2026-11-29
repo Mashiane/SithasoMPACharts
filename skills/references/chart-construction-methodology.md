@@ -23,7 +23,7 @@ Inspect:
 - Existing chart instances, parent containers, naming conventions and lifecycle.
 - Build configuration, including ProGuard/R8 rules for release builds.
 
-Do not assume that the handbook's v10.19 API is identical to the installed library. If the installed XML is unavailable, mark version-sensitive API details as unverified and request the XML only when it materially blocks a safe implementation.
+Do not assume that the handbook's v10.20 API is identical to the installed library. If the installed XML is unavailable, mark version-sensitive API details as unverified and request the XML only when it materially blocks a safe implementation.
 
 **Output:** a concise environment record and explicit evidence gaps.
 

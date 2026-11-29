@@ -1,6 +1,6 @@
 # Demo example index (133 examples)
 
-The pack contains 133 modules: chart examples 001–127 plus the six chapter challenges. The gallery titles and registration order are read from `demo/SithasoMPAChartsDemo.b4a`. The chart source modules are `demo/frmExampleNNN.bas`; the challenges are `demo/frmChallengeNN.bas`. Fetch the module before implementation.
+The pack contains 133 modules: chart examples 001–127 plus the six chapter challenges. The gallery titles and registration order are read from `demo/B4A/SithasoMPAChartsDemo.b4a`. The chart source modules are `demo/B4A/frmExampleNNN.bas`; the challenges are `demo/B4A/frmChallengeNN.bas`. Fetch the module before implementation.
 
 ## Core chart types
 001 Line · 002 Area · 003 Column · 004 Bar · 005 Pie · 006 Donut · 007 Scatter · 008 Bubble · 009 Radar · 010 Candlestick · 011 Combo · 012 Nightingale rose · 013 Polar area · 014 Half donut gauge
@@ -28,14 +28,14 @@ Each gallery contains the same nine business scenarios: Revenue (line), Orders (
 109 Radial single · 110 Radial center image · 111 Radial bar labels · 112 Radial gauge label · 113 Radial single dashed · 114 Radial dashed gauge · 115 Radial · 116 Radial semi · 117 Radial dashed · 118 Radial gradient · 119 Radial gauge · 120 Easing bounce · 121 Percent donut · 122 Slice leaders · 123 Bar borders · 124 Combo layers · 125 Axis chrome · 126 Candle style · 127 Radar web
 
 ## Challenges
-`demo/frmChallenge01.bas` Hello Chart · `frmChallenge02.bas` Theme Swap · `frmChallenge03.bas` Chart Type Picker · `frmChallenge04.bas` Anatomy Labeler · `frmChallenge05.bas` Dual Axis Chart · `frmChallenge06.bas` Radial Gauge Anatomy
+`demo/B4A/frmChallenge01.bas` Hello Chart · `frmChallenge02.bas` Theme Swap · `frmChallenge03.bas` Chart Type Picker · `frmChallenge04.bas` Anatomy Labeler · `frmChallenge05.bas` Dual Axis Chart · `frmChallenge06.bas` Radial Gauge Anatomy
 
 ## Retrieval instruction
 
 Use repository source paths exactly, for example:
-- `demo/frmExample037.bas` for dual Y-axis.
-- `demo/frmExample054.bas` for realtime streaming.
-- `demo/frmExample109.bas` for a radial gauge.
-- `demo/frmExample127.bas` for radar web styling.
+- `demo/B4A/frmExample037.bas` for dual Y-axis.
+- `demo/B4A/frmExample054.bas` for realtime streaming.
+- `demo/B4A/frmExample109.bas` for a radial gauge.
+- `demo/B4A/frmExample127.bas` for radar web styling.
 
 Never reconstruct code from the title alone.

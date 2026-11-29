@@ -1,6 +1,6 @@
 # Radial, polar, pie/donut and radar charts
 
-Scope: SithasoMPACharts v10.19. This reference covers the circular chart families, their data contracts, styling, gauges, hit testing and reuse. All data uses the DataSet API.
+Scope: SithasoMPACharts v10.20. This reference covers the circular chart families, their data contracts, styling, gauges, hit testing and reuse. All data uses the DataSet API.
 
 ## Chart families
 
@@ -34,7 +34,7 @@ Radial charts are concentric progress rings. `AddDataSet` creates a ring; each r
 | `CenterOffsetY` | 0 | Vertical shift of the center text |
 | `MaxAngle` | 360 | Sweep; use 180 or 270 for semi/270° gauges |
 | `RotationAngle` | 0 | Start angle |
-| `ValueFontSize`, `ValueTextColor` | 10 / 0 | Value label style |
+| `ValueFontSize`, `ValueTextColor` | 7 / 0 | Value label style |
 
 `LegendEnabled = LEGEND_AUTO` hides the legend for radial charts. Use `LEGEND_SHOW` if a multi-ring legend is required, or `LEGEND_HIDE` for a single ring.
 
@@ -105,19 +105,22 @@ These are `CHART_PIE` with properties, not separate chart types.
 
 | Property | Default | Meaning |
 |---|---:|---|
-| `IsDonut` | False | Turn the pie into a donut |
-| `DrawHoleEnabled` | False | Code-only toggle independent of `IsDonut` |
-| `HoleRadius` | 55 | Hole radius as a percentage |
-| `TransparentCircleRadius` | 61 | Transparent ring radius |
+| `IsDonut` | True | Turn the pie into a donut |
+| `DrawHoleEnabled` | True | Code-only toggle synchronized with `IsDonut` |
+| `HoleRadius` | 50 | Hole radius as a percentage |
+| `TransparentCircleRadius` | 55 | Transparent ring radius |
 | `TransparentCircleColor`, `TransparentCircleAlpha` | 0 / 105 | Transparent ring style |
+| `TransparentCircleClippedToSlices` | False | Clips the transparent inner ring strictly to drawn slices (v10.20+) |
 | `HoleColor` | 0 | Hole color |
 | `DrawSlicesUnderHole` | False | Draw slices under the hole |
 | `UsePercentValues` | False | Render values as percentages |
-| `SliceSpace` | 2 | Gap between slices |
+| `SliceSpace` | 0 | Gap between slices |
+| `AutomaticallyDisableSliceSpacing` | False | Disables slice spacing automatically when space exceeds smallest slice angle (v10.20+) |
 | `SliceCornerRadius` | 0 | Rounded slice corners |
 | `PadAngle` | 0 | Angular gap |
 | `BorderRadius` | 0 | Universal slice/corner radius |
 | `DrawRoundedSlices` | False | Rounded slice rendering |
+| `RoundedSlicesReversed` | False | Reverses rounded slice end caps so the leading edge rounds (v10.20+) |
 | `SliceGradient` | False | Slice gradient |
 | `MinAngleForSlices` | 0 | Minimum drawn angle |
 | `PieMaxVisibleCount` | 0 | Hide value labels past this slice count |
@@ -125,10 +128,10 @@ These are `CHART_PIE` with properties, not separate chart types.
 | `PieHighlightColor` | 0 | Tap highlight color |
 | `XValuePosition`, `YValuePosition` | `VALUE_POS_INSIDE` | Inside or outside labels |
 | `ValueLine*` | — | Leader-line color/width/length |
-| `DrawEntryLabels`, `EntryLabelColor` | False / 0 | Slice labels |
+| `DrawEntryLabels`, `EntryLabelColor` | True / 0 | Slice labels |
 | `RotationEnabled` | True | Allow rotation |
-| `MaxAngle`, `RotationAngle` | 360 / 0 | Sweep and start angle |
-| `CenterText`, `CenterSubtext`, `CenterOffsetY` | "" / "" / 0 | Center text |
+| `MaxAngle`, `RotationAngle` | 360 / -999999 | Sweep and start angle (-999999 = auto) |
+| `CenterText`, `CenterSubtext`, `CenterOffsetY`, `DrawCenterText` | "" / "" / 0 / True | Center text and visibility toggle (v10.20+) |
 
 ### Pie
 
@@ -260,6 +263,7 @@ Chart.EndUpdate
 | `CHART_RADIAL`, `CHART_POLAR_AREA` | v10.0 |
 | `RingEndLabels`, `RingCenterImage` | v10.10 |
 | `RadialDashed`, `RingDashLength`, `RingDashSpace`, `RingLineCap` | v10.10 |
+| `AutomaticallyDisableSliceSpacing`, `DrawCenterText`, `RoundedSlicesReversed`, `TransparentCircleClippedToSlices` | v10.20 |
 
 Fallbacks for older installations: use `CHART_PIE` with `MaxAngle = 180` for a semi-gauge, `CenterText`/`CenterSubtext` for center labels, and solid rings when dashed rings are unavailable.
 
@@ -291,7 +295,7 @@ Fallbacks for older installations: use `CHART_PIE` with `MaxAngle = 180` for a s
 
 ## Evidence
 
-- Java chart-type handling and custom radial/polar renderers (v10.19).
-- v10.19 XML for the property and method names.
+- Java chart-type handling and custom radial/polar renderers (v10.20).
+- v10.20 XML for the property and method names.
 - Book Chapters 5 and 6 (pie/donut/polar/radar and radial gauges).
 - `references/complete-api-dictionary.md` for property types and defaults.

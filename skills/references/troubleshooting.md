@@ -13,11 +13,11 @@
 11. When a reused chart keeps settings from the previous chart, call `Chart.ResetProperties` before reconfiguring; `ClearValues` only clears values and `ClearData` only removes labels/series.
 12. Do not call an unavailable property a library defect until checking the installed XML/API descriptor and version gates.
 13. If data labels overlap, set `Chart.ValueAngle` (for example `-45`), reduce `ValueFontSize`, and add right/bottom offsets. `XLabelAngle` rotates axis labels, not the labels attached to data points.
-14. If the last data label sits on limit-line text, set `LimitLinePosition` or call `AddLimitLinePosition(...)` to choose a named `LIMIT_LINE_POS_*` position. Pass an empty label and put the threshold in the subtitle or axis title if labels still collide, or rotate the value labels and add a right offset.
-15. For a dual-axis chart in v10.19, check the wrapper limitation: one `YTitle`, one shared `AxisPrefix`/`AxisSuffix` formatter, and the same `AxisMinimum`/`AxisMaximum` values on both Y axes. If both units must be labeled independently, use two aligned single-scale charts or state the limitation.
+14. If the last data label sits on limit-line text, set `Chart.LimitLinePosition = Chart.LIMIT_LINE_POS_LEFT_TOP` (or call `Chart.AddLimitLinePosition` with a `LIMIT_LINE_POS_LEFT_*` constant), or pass an empty label and put the threshold in the subtitle.
+15. For a dual-axis chart in v10.20, check the wrapper limitation: one `YTitle`, one shared `AxisPrefix`/`AxisSuffix` formatter, and the same `AxisMinimum`/`AxisMaximum` values on both Y axes. If both units must be labeled independently, use two aligned single-scale charts or state the limitation.
 16. Do not use B4A reserved words as variable names. `Dim Step As Int` fails with “Missing parameter”; use `StepVal` or `Delta`.
 17. If a chart title/subtitle is clipped at the top under the ActionBar, add a top offset or use `#IncludeTitle: False` with a custom header. Keep the x-axis title and labels above the navigation/gesture area; verify on a device, not only in the Designer.
-18. For a pie/donut center total, keep the string short and space-free. v10.19 has no `CenterTextSize`; a wide string can wrap or overlap the ring. Enlarge `HoleRadius` if needed and verify `CenterSubtext` separately.
+18. For a pie/donut center total, keep the string short and space-free. Setting `CenterSubtext` applies a `2.0x` span on the main line; without `CenterSubtext`, `ValueFontSize` controls `CenterText` size. Toggle visibility with `DrawCenterText` (v10.20+) and enlarge `HoleRadius` if needed.
 19. `SetCustomLegend` calls `legend.setExtra(...)`, which **adds** entries to the default dataset legend rather than replacing it. Hide the chart legend and use a colour-keyed category list, or account for the extra group entry.
 20. A custom header at 12 dip may still overlap the status bar. Use a larger top inset (for example 32 dip) or measure the status-bar height; verify the header and chart title on a device.
 21. A B4A Activity module needs both `Sub Process_Globals` and `Sub Globals`. A missing block produces “Sub globals is missing” or “Sub process_globals is missing”.
@@ -33,4 +33,4 @@
 
 ## Evidence boundaries
 
-The handbook targets v10.19 / B4A 12+ / MPAndroidChart 4.0.1. The demo registration order maps the 133 pack modules (127 chart examples + 6 challenges) to their source files. The source audit inspected examples 001–054, specialized examples 109–127, challenges 01–06, and representative theme modules; not every theme module was individually audited. No compilation/runtime validation is implied by this skill.
+The handbook targets v10.20 / B4A 12+ / MPAndroidChart 4.0.1. The demo registration order maps the 133 pack modules (127 chart examples + 6 challenges) to their source files. The source audit inspected examples 001–054, specialized examples 109–127, challenges 01–06, and representative theme modules; not every theme module was individually audited. No compilation/runtime validation is implied by this skill.

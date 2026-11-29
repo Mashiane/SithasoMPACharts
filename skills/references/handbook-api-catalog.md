@@ -1,17 +1,20 @@
-﻿# Handbook API catalog â€” v10.19
+# Handbook API catalog — v10.20
 
-**Source:** *SithasoMPACharts: Native Android Charts for B4A Developers*, Appendix A, pp. 237–258 (DOCX page labels). Target stated by the handbook: B4A 12+, Android API 23+, MPAndroidChart 4.0.1.
+**Source:** *SithasoMPACharts: Native Android Charts for B4A Developers*, Appendix A, verified against `SithasoMPACharts.xml` (v10.20) and `SithasoMPACharts.java`. Target: B4A 12+, Android API 23+, MPAndroidChart 4.0.1.
 
-This is a navigational catalog of the handbook's designer API, constants and events. It is not a substitute for the installed `SithasoMPACharts.xml`: that descriptor and the installed binary remain authoritative. The handbook states that its designer dictionary contains 229 properties. Property names below are transcribed by functional group; repeated names can occur in different conceptual contexts.
+This is a navigational catalog of the handbook's designer API, constants, events and application methods. It is not a substitute for the installed `SithasoMPACharts.xml`: that descriptor and the installed binary remain authoritative. The v10.20 designer dictionary contains **250** properties (**258** runtime `<property>` descriptors including 8 code-only properties), **131** constants, **684** XML `<method>` entries (**150** application methods), and **11** events. Property names below are grouped by Appendix A sections.
 
 ## Constants
 
 Use named constants, never numeric enum values.
 
 - Chart types: `CHART_LINE`, `CHART_COLUMN`, `CHART_BAR`, `CHART_PIE`, `CHART_SCATTER`, `CHART_BUBBLE`, `CHART_RADAR`, `CHART_COMBO`, `CHART_CANDLE`, `CHART_POLAR_AREA`, `CHART_RADIAL`.
+- Series draw types: `SERIES_DEFAULT`, `SERIES_LINE`, `SERIES_BAR`, `SERIES_SCATTER`, `SERIES_BUBBLE`, `SERIES_CANDLE`.
 - Themes: `THEME_DEFAULT`, `THEME_NIGHTFALL`, `THEME_NIGHTFALL_DARK`, `THEME_MATERIAL`, `THEME_PASTEL`, `THEME_CYBERPUNK`, `THEME_LIBERTY`.
+- Nightfall palette constants: `NIGHTFALL_ACCENT`, `NIGHTFALL_CORAL`, `NIGHTFALL_AMBER`, `NIGHTFALL_VIOLET`, `NIGHTFALL_GREEN`, `NIGHTFALL_CARD`, `NIGHTFALL_TEXT`, `NIGHTFALL_MUTED`, `NIGHTFALL_GRID`, `NIGHTFALL_TRACK`.
 - Line modes: `MODE_LINEAR`, `MODE_STEPPED`, `MODE_CUBIC_BEZIER`, `MODE_HORIZONTAL_BEZIER`.
 - Scatter shapes: `SHAPE_SQUARE`, `SHAPE_CIRCLE`, `SHAPE_TRIANGLE`, `SHAPE_CROSS`, `SHAPE_X`, `SHAPE_CHEVRON_UP`, `SHAPE_CHEVRON_DOWN`.
+- Axis side: `AXIS_LEFT`, `AXIS_RIGHT`.
 - Legend: `LEGEND_AUTO`, `LEGEND_SHOW`, `LEGEND_HIDE`, `LEGEND_RIGHT`, `LEGEND_LEFT`, `LEGEND_BOTTOM`, `LEGEND_TOP`, `LEGEND_FORM_DEFAULT`, `LEGEND_FORM_SQUARE`, `LEGEND_FORM_CIRCLE`, `LEGEND_FORM_LINE`, `LEGEND_ORIENT_AUTO`, `LEGEND_ORIENT_HORIZONTAL`, `LEGEND_ORIENT_VERTICAL`, `LEGEND_DIR_AUTO`, `LEGEND_DIR_LEFT_TO_RIGHT`, `LEGEND_DIR_RIGHT_TO_LEFT`.
 - Title alignment: `TITLE_ALIGN_LEFT`, `TITLE_ALIGN_CENTER`, `TITLE_ALIGN_RIGHT`.
 - Y title: `YTITLE_TOP`, `YTITLE_LEFT`, `YTITLE_RIGHT`.
@@ -19,6 +22,8 @@ Use named constants, never numeric enum values.
 - Y label: `YLABEL_OUTSIDE`, `YLABEL_INSIDE`.
 - Value position: `VALUE_POS_INSIDE`, `VALUE_POS_OUTSIDE`; value alignment: `VALUE_ALIGN_LEFT`, `VALUE_ALIGN_CENTER`, `VALUE_ALIGN_RIGHT`.
 - Bar corners: `BAR_CORNER_ALL`, `BAR_CORNER_TIP`; radial cap: `RING_CAP_BUTT`, `RING_CAP_ROUND`.
+- Limit line label position: `LIMIT_LINE_POS_LEFT_TOP`, `LIMIT_LINE_POS_LEFT_BOTTOM`, `LIMIT_LINE_POS_RIGHT_TOP`, `LIMIT_LINE_POS_RIGHT_BOTTOM`.
+- Highlight indicator span: `HIGHLIGHT_SPAN_FULL`, `HIGHLIGHT_SPAN_TO_ENTRY`, `HIGHLIGHT_SPAN_FROM_ENTRY`.
 - Animation easing: `EASING_LINEAR`, `EASING_EASE_IN_QUAD`, `EASING_EASE_OUT_QUAD`, `EASING_EASE_IN_OUT_QUAD`, `EASING_EASE_IN_CUBIC`, `EASING_EASE_OUT_CUBIC`, `EASING_EASE_IN_OUT_CUBIC`, `EASING_EASE_IN_QUART`, `EASING_EASE_OUT_QUART`, `EASING_EASE_IN_OUT_QUART`, `EASING_EASE_IN_SINE`, `EASING_EASE_OUT_SINE`, `EASING_EASE_IN_OUT_SINE`, `EASING_EASE_IN_EXPO`, `EASING_EASE_OUT_EXPO`, `EASING_EASE_IN_OUT_EXPO`, `EASING_EASE_IN_CIRC`, `EASING_EASE_OUT_CIRC`, `EASING_EASE_IN_OUT_CIRC`, `EASING_EASE_IN_ELASTIC`, `EASING_EASE_OUT_ELASTIC`, `EASING_EASE_IN_OUT_ELASTIC`, `EASING_EASE_IN_BACK`, `EASING_EASE_OUT_BACK`, `EASING_EASE_IN_OUT_BACK`, `EASING_EASE_IN_BOUNCE`, `EASING_EASE_OUT_BOUNCE`, `EASING_EASE_IN_OUT_BOUNCE`.
 - Gestures: `GESTURE_NONE`, `GESTURE_DRAG`, `GESTURE_X_ZOOM`, `GESTURE_Y_ZOOM`, `GESTURE_PINCH_ZOOM`, `GESTURE_ROTATE`, `GESTURE_SINGLE_TAP`, `GESTURE_DOUBLE_TAP`, `GESTURE_LONG_PRESS`, `GESTURE_FLING`.
 
@@ -51,19 +56,19 @@ The following is the handbook's property-name inventory, grouped by its Appendix
 `LegendDirection`, `LegendDrawInside`, `LegendEnabled`, `LegendFontSize`, `LegendForm`, `LegendFormSize`, `LegendFormToTextSpace`, `LegendOrientation`, `LegendPosition`, `LegendStackSpace`, `LegendTextColor`, `LegendXEntrySpace`, `LegendYEntrySpace`.
 
 ### Axes, labels and grid
-`AvoidFirstLastClipping`, `AxisGranularity`, `AxisLineColor`, `AxisLineWidth`, `AxisMaximum`, `AxisMinimum`, `AxisPrefix`, `AxisSuffix`, `BorderColor`, `BorderWidth`, `ClipValuesToContent`, `Decimals`, `DrawAxisLine`, `DrawAxisValues`, `DrawBorders`, `DrawDashedGrid`, `DrawGrid`, `DrawGridBackground`, `DrawXGrid`, `DrawYGrid`, `DrawZeroLine`, `ExtraBottomOffset`, `ExtraLeftOffset`, `ExtraRightOffset`, `ExtraTopOffset`, `ForceLabels`, `GranularityEnabled`, `GridBackgroundColor`, `GridColor`, `GridDashLength`, `GridDashSpace`, `InvertedY`, `KeepPositionOnRotation`, `LabelCount`, `ShowRightAxis`, `SpaceBottom`, `SpaceMax`, `SpaceMin`, `SpaceTop`, `ThousandSeparator`, `XAxisPosition`, `XLabelAngle`, `XTitle`, `XTitleColor`, `XTitleSize`, `YLabelPosition`, `YTitle`, `YTitleColor`, `YTitlePosition`, `YTitleSize`, `ZeroLineColor`, `ZeroLineWidth`.
+`AvoidFirstLastClipping`, `AxisGranularity`, `AxisLineColor`, `AxisLineWidth`, `AxisMaxLabels`, `AxisMaximum`, `AxisMinLabels`, `AxisMinimum`, `AxisPrefix`, `AxisSuffix`, `BorderColor`, `BorderWidth`, `ClipDataToContent`, `ClipValuesToContent`, `Decimals`, `DrawAxisLine`, `DrawAxisValues`, `DrawBorders`, `DrawDashedGrid`, `DrawGrid`, `DrawGridBackground`, `DrawXGrid`, `DrawYGrid`, `DrawZeroLine`, `ExtraBottomOffset`, `ExtraLeftOffset`, `ExtraRightOffset`, `ExtraTopOffset`, `ForceLabels`, `GranularityEnabled`, `GridBackgroundColor`, `GridColor`, `GridDashLength`, `GridDashSpace`, `GridLineWidth`, `InvertedY`, `KeepPositionOnRotation`, `LabelCount`, `ShowRightAxis`, `SpaceBottom`, `SpaceMax`, `SpaceMin`, `SpaceTop`, `ThousandSeparator`, `XAxisPosition`, `XLabelAngle`, `XTitle`, `XTitleColor`, `XTitleSize`, `YLabelAngle`, `YLabelPosition`, `YTitle`, `YTitleColor`, `YTitlePosition`, `YTitleSize`, `ZeroLineColor`, `ZeroLineWidth`.
 
 ### Value labels
 `DrawValues`, `ValueAlign`, `ValueAngle`, `ValueFontSize`, `ValueTextColor`.
 
 ### Line, fill and markers
-`CircleHoleRadius`, `CircleRadius`, `CubicIntensity`, `DrawCirclesEnabled`, `DrawFilledEnabled`, `DrawHighlightCircle`, `FillAlpha`, `FillBaseline`, `FillBaselineEnabled`, `FillColor`, `FillGradient`, `HighlightCircleRadius`, `LineMode`, `LineWidth`.
+`CircleHoleColor`, `CircleHoleRadius`, `CircleRadius`, `CubicIntensity`, `DrawCirclesEnabled`, `DrawFilledEnabled`, `DrawHighlightCircle`, `DrawHorizontalHighlightIndicator`, `DrawVerticalHighlightIndicator`, `FillAlpha`, `FillBaseline`, `FillBaselineEnabled`, `FillColor`, `FillGradient`, `HighlightCircleRadius`, `HighlightColor`, `HighlightLineWidth`, `LineMode`, `LineWidth`.
 
 ### Bars and stacks
-`BarBorderColor`, `BarBorderWidth`, `BarCornerRadius`, `BarCornerStyle`, `BarGradient`, `BarShadowColor`, `BarSpace`, `BarWidth`, `DrawBarShadow`, `DrawValueAboveBar`, `DrawWholeStack`, `GroupSpace`, `HighlightAlpha`, `HighlightFullBar`, `PillShape`, `Stacked`, `StackGap`, `StackLabels`, `StackSectionsRounded`.
+`BarBorderColor`, `BarBorderWidth`, `BarCornerRadius`, `BarCornerStyle`, `BarGradient`, `BarShadowColor`, `BarSpace`, `BarWidth`, `DrawBarShadow`, `DrawValueAboveBar`, `DrawWholeStack`, `FitBars`, `GroupSpace`, `HighlightAlpha`, `HighlightFullBar`, `PillShape`, `Stacked`, `StackGap`, `StackLabels`, `StackSectionsRounded`.
 
 ### Pie, donut and polar
-`BorderRadius`, `CenterOffsetY`, `CenterSubtext`, `CenterText`, `DrawEntryLabels`, `DrawRoundedSlices`, `DrawSlicesUnderHole`, `EntryLabelColor`, `HoleColor`, `HoleRadius`, `IsDonut`, `MaxAngle`, `MinAngleForSlices`, `PadAngle`, `PieHighlightColor`, `PieMaxVisibleCount`, `RotationAngle`, `RotationEnabled`, `SelectionShift`, `SliceCornerRadius`, `SliceGradient`, `SliceSpace`, `TransparentCircleAlpha`, `TransparentCircleColor`, `TransparentCircleRadius`, `UsePercentValues`, `UseValueColorForLine`, `ValueLineColor`, `ValueLinePart1Length`, `ValueLinePart1OffsetPercentage`, `ValueLinePart2Length`, `ValueLineVariableLength`, `ValueLineWidth`, `XValuePosition`, `YValuePosition`.
+`AutomaticallyDisableSliceSpacing`, `BorderRadius`, `CenterOffsetY`, `CenterSubtext`, `CenterText`, `DrawCenterText`, `DrawEntryLabels`, `DrawRoundedSlices`, `DrawSlicesUnderHole`, `EntryLabelColor`, `HoleColor`, `HoleRadius`, `IsDonut`, `MaxAngle`, `MinAngleForSlices`, `PadAngle`, `PieHighlightColor`, `PieMaxVisibleCount`, `RotationAngle`, `RotationEnabled`, `RoundedSlicesReversed`, `SelectionShift`, `SliceCornerRadius`, `SliceGradient`, `SliceSpace`, `TransparentCircleAlpha`, `TransparentCircleClippedToSlices`, `TransparentCircleColor`, `TransparentCircleRadius`, `UsePercentValues`, `UseValueColorForLine`, `ValueLineColor`, `ValueLinePart1Length`, `ValueLinePart1OffsetPercentage`, `ValueLinePart2Length`, `ValueLineVariableLength`, `ValueLineWidth`, `XValuePosition`, `YValuePosition`.
 
 ### Scatter and bubble
 `NormalizeBubbleSize`, `ScatterHoleColor`, `ScatterHoleRadius`, `ScatterShape`, `ScatterShapeSize`.
@@ -75,13 +80,13 @@ The following is the handbook's property-name inventory, grouped by its Appendix
 `RadialDashed`, `RingCenterImageSize`, `RingDashLength`, `RingDashSpace`, `RingEndLabels`, `RingGap`, `RingGradient`, `RingLineCap`, `RingWidth`.
 
 ### Candlestick
-`CandleBarSpace`, `CandleDecreasingColor`, `CandleIncreasingColor`, `CandleIncreasingFill`, `CandleNeutralColor`, `CandleShadowColor`, `CandleShadowWidth`, `ShowCandleBar`.
+`CandleBarSpace`, `CandleDecreasingColor`, `CandleIncreasingColor`, `CandleIncreasingFill`, `CandleNeutralColor`, `CandleShadowColor`, `CandleShadowColorSameAsCandle`, `CandleShadowWidth`, `ShowCandleBar`.
 
 ### Touch, zoom, animation and loading
-`AllowZoom`, `Animate`, `AnimateXYEnabled`, `AnimationDuration`, `AnimationEasing`, `AutoScaleMinMax`, `DoubleTapZoom`, `DragDecelerationEnabled`, `DragDecelerationFriction`, `DragEnabled`, `DragXEnabled`, `DragYEnabled`, `DrawMarkers`, `HardwareAcceleration`, `HighlightPerDrag`, `Loading`, `LoadingText`, `MaxHighlightDistance`, `MinOffset`, `PillMarkerEnabled`, `ScaleXEnabled`, `ScaleYEnabled`.
+`AllowZoom`, `Animate`, `AnimateXYEnabled`, `AnimationDuration`, `AnimationEasing`, `AutoScaleMinMax`, `DecimationEnabled`, `DoubleTapZoom`, `DragDecelerationEnabled`, `DragDecelerationFriction`, `DragEnabled`, `DragXEnabled`, `DragYEnabled`, `DrawMarkers`, `HardwareAcceleration`, `HighlightPerDrag`, `Loading`, `LoadingText`, `MaxHighlightDistance`, `MinOffset`, `PillMarkerEnabled`, `PinchZoom`, `ScaleXEnabled`, `ScaleYEnabled`.
 
 ### Highlight and selection
-`DashedHighlightLine`, `HighlightDataSetIndex`, `HighlightIndex`, `IgnoreZero`.
+`DashedHighlightLine`, `HighlightDataSetIndex`, `HighlightIndex`, `HorizontalHighlightSpan`, `IgnoreZero`, `VerticalHighlightSpan`.
 
 ### Layering and preview
 `DrawGridLinesBehindData`, `DrawLimitLinesBehindData`, `LimitLinePosition`, `SampleLabels`, `SampleValues`.
@@ -98,10 +103,15 @@ The following is the handbook's property-name inventory, grouped by its Appendix
 | `RingEndLabels`, `RingCenterImage` | v10.10 |
 | `PillShape`, `StackGap` | v10.10 |
 | Programmatic `HighlightIndex` | v10.12 |
+| `LimitLinePosition`, `AddLimitLinePosition`, `RemoveLimitLine` | v10.20 |
+| `VerticalHighlightSpan`, `HorizontalHighlightSpan`, `HighlightColor`, `HighlightLineWidth`, `DrawHorizontalHighlightIndicator`, `DrawVerticalHighlightIndicator` | v10.20 |
+| `FitBars`, `PinchZoom`, `DecimationEnabled`, `ClipDataToContent`, `AxisMinLabels`, `AxisMaxLabels`, `GridLineWidth`, `YLabelAngle`, `CircleHoleColor` | v10.20 |
+| `AutomaticallyDisableSliceSpacing`, `DrawCenterText`, `RoundedSlicesReversed`, `TransparentCircleClippedToSlices`, `CandleShadowColorSameAsCandle` | v10.20 |
+| `AnimateValue`, `CenterViewToY`, `MoveViewTo`, `SetVisibleXRangeMinimum/Maximum`, `UpdateEntry`, `AddMapEntries`, `SetDataSet*` / `GetDataSet*`, `SaveToPath`, `ViewImage` | v10.20 |
 
 ## Designer properties versus code-only runtime properties
 
-The published Appendix A property dictionary is the **229-property handbook Visual Designer inventory**. The current workspace v10.19 wrapper has 230 Designer properties and 238 B4A `<property>` descriptors because it adds the new `LimitLinePosition` Designer property and also exposes eight code-only runtime properties through Java getter/setter pairs. The handbook counts remain historical evidence, not a substitute for the installed XML.
+The handbook's Appendix A property dictionary is the **250-property Visual Designer inventory**. The v10.20 XML has **258** B4A `<property>` descriptors because it also exposes eight code-only runtime properties through Java getter/setter pairs. These eight are not missing Designer entries; they have no `@DesignerProperties` metadata and do not appear as editable Visual Designer fields.
 
 | Code-only runtime property | XML type | Java wrapper contract |
 |---|---|---|

@@ -40,7 +40,7 @@ Use only visual properties supported by the installed wrapper. If a theme is app
 ## Verify the analytical reading
 
 - Titles and axis captions state the measure, unit and time/category scope as needed.
-- Avoid redundant axis captions when tick labels and nearby context already identify the dimension. In SithasoMPACharts v10.19, the separate XTitle host label is placed after the chart view; with a bottom legend, this puts the X title below that legend. Omit a redundant XTitle on a phone chart, or choose a verified legend placement that gives an essential X title a clear relationship to its tick labels. Keep the Y title beside the appropriate axis and inspect the final order in the screenshot.
+- Avoid redundant axis captions when tick labels and nearby context already identify the dimension. In SithasoMPACharts v10.20, the separate XTitle host label is placed after the chart view; with a bottom legend, this puts the X title below that legend. Omit a redundant XTitle on a phone chart, or choose a verified legend placement that gives an essential X title a clear relationship to its tick labels. Keep the Y title beside the appropriate axis and inspect the final order in the screenshot.
 - Bar/column comparisons use an honest baseline; bounded measures use a domain matching their semantics (for example, a score defined from 0 to 100 should not silently extend to 150).
 - Labels and ticks are sparse enough to read without hiding important categories. Use a horizontal bar chart for long ranked labels when appropriate; do not solve crowding only by shrinking text.
 - Legends identify series clearly, do not duplicate direct labels, and remain inside the usable content bounds.

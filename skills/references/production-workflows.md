@@ -1,6 +1,6 @@
 # Production workflow notes
 
-This reference distills the supplied v10.19 handbook's production and interaction guidance. Confirm exact API calls against the installed library XML and source examples.
+This reference distills the v10.20 handbook's production and interaction guidance. Confirm exact API calls against the installed library XML and source examples.
 
 ## Dashboard composition
 
@@ -64,7 +64,7 @@ Production adaptation requirements:
 
 ## Export and release
 
-The handbook includes bitmap/download export recipes and ProGuard/R8 release packaging. Before shipping:
+The handbook includes bitmap/download export recipes (`GetBitmap`, `GetBitmapWH`, `SaveToGallery`, `SaveToGalleryEx`, `SaveToDownloads`, `SaveToPath`, `ViewImage`) and ProGuard/R8 release packaging. Before shipping:
 1. check the required JAR dependencies in the repository README;
 2. apply the keep rules supplied with the distribution;
 3. build and test a minified release, not just a debug build;

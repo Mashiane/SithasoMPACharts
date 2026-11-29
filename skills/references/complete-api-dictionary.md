@@ -1,12 +1,12 @@
-﻿# Complete Designer API dictionary â€” handbook v10.19
+# Complete Designer API dictionary — handbook v10.20
 
-**Source:** *SithasoMPACharts: Native Android Charts for B4A Developers*, Appendix A, pp. 237–258. This reference transcribes the supplied handbook. It is not a guarantee that every member exists in an older/newer installation. The installed `SithasoMPACharts.xml` and runtime `Chart.GetVersion` remain authoritative.
+**Source:** *SithasoMPACharts: Native Android Charts for B4A Developers*, Appendix A, verified against `SithasoMPACharts.xml` (v10.20) and `SithasoMPACharts.java`. It is not a guarantee that every member exists in an older/newer installation. The installed `SithasoMPACharts.xml` and runtime `Chart.GetVersion` remain authoritative.
 
-The published handbook inventory is a 230-property Designer dictionary. The current workspace wrapper has 230 Designer properties and 238 runtime properties. Tables below preserve the published dictionary; newly added or changed wrapper properties are marked and must be checked against the installed XML. A dash means the handbook or source does not specify additional values or description.
+The v10.20 Designer dictionary contains **250** properties (up from 229 in v10.19). Tables below preserve property names, types, defaults, ranges and descriptions. A dash means no additional values or description are specified.
 
-## Installed v10.19 XML delta
+## Installed v10.20 XML delta
 
-The handbook inventory below contains 229 published Visual Designer properties. The current v10.19 workspace XML contains 230 `<designerProperty>` entries and 238 B4A `<property>` descriptors: the 230 Designer properties plus eight code-only runtime properties. This is the intended distinction between XML `<designerProperty>` metadata and XML `<property>` getter/setter descriptors; the eight code-only entries are not missing Designer properties:
+The handbook inventory below contains the **250** Visual Designer properties. The installed v10.20 XML contains **258** B4A `<property>` descriptors: the same 250 Designer properties plus eight code-only runtime properties, **131** fields/constants, **684** XML `<method>` entries (516 property getters/setters, 18 B4A/engine hooks, and **150** application methods), and **11** events. This is the intended distinction between XML `<designerProperty>` metadata and XML `<property>` getter/setter descriptors; the eight code-only entries are not missing Designer properties:
 
 | Property | XML type | XML description |
 |---|---|---|
@@ -19,7 +19,7 @@ The handbook inventory below contains 229 published Visual Designer properties. 
 | `VisibleYRangeMax` | Float | Live visible Y-window ceiling |
 | `VisibleYRangeMin` | Float | Live visible Y-window floor |
 
-These eight entries are confirmed in the current `SithasoMPACharts.xml` for class `com.sithaso.mpacharts.SithasoMPACharts`, version 10.19. Each has a Java getter/setter pair and an XML `<property>` descriptor, but no `@DesignerProperties` declaration / XML `<designerProperty>` entry. Across the full surface, all 238 XML property descriptors have a setter parameter and matching Java getter/setter pair. The handbook Appendix A dictionary is specifically its published Designer-property inventory, not a list of every code-only runtime property.
+These eight entries are confirmed in `SithasoMPACharts.xml` for class `com.sithaso.mpacharts.SithasoMPACharts`, version 10.20. Each has a Java getter/setter pair and an XML `<property>` descriptor, but no `@DesignerProperties` declaration / XML `<designerProperty>` entry. Across the full surface, all 258 XML property descriptors have a setter parameter and matching Java getter/setter pair. The Appendix A Designer dictionary is specifically the complete 250-property Visual Designer inventory, while the runtime surface adds these eight code-only properties.
 
 ## Special runtime type contracts
 
@@ -32,209 +32,224 @@ These eight entries are confirmed in the current `SithasoMPACharts.xml` for clas
 - Types and defaults are transcribed from the handbook, not inferred from the Java engine.
 - Integer values shown in ranges are documented enum encodings. In B4A code, prefer the corresponding named constant.
 - Color value `0` often means a library default, transparent, or a documented fallback; consult the row description rather than assuming one universal meaning.
-- In v10.19, each of the 230 Designer properties also has a Java getter/setter pair and an XML `<property>` descriptor, so it is available through B4A property syntax at runtime. The separate `<designerProperty>` entry supplies Visual Designer metadata. For another library version, verify both XML entries and the matching Java source.
-- The handbook targets SithasoMPACharts v10.19, B4A 12+, Android API 23+ and MPAndroidChart 4.0.1.
+- In v10.20, each of the 250 Designer properties also has a Java getter/setter pair and an XML `<property>` descriptor, so it is available through B4A property syntax at runtime. The separate `<designerProperty>` entry supplies Visual Designer metadata. For another library version, verify both XML entries and the matching Java source.
+- The handbook targets SithasoMPACharts v10.20, B4A 12+, Android API 23+ and MPAndroidChart 4.0.1.
 
 ## Chart identity and title row
 
 | Property | Type | Default | Values / range | Description |
 |---|---|---:|---|---|
-| BackgroundColor | Color | 0 | â€” | 0 = transparent |
-| ChartType | Int | 0 | 0â€“10 | 0=Line, 1=Column, 2=Bar horizontal, 3=Pie, 4=Scatter, 5=Bubble, 6=Radar, 7=Combo, 8=CandleStick, 9=Polar Area, 10=Radial |
-| CornerRadius | Float | 0 | â€” | Rounds the chart card itself; 0 = square; content clips to rounded outline |
-| Elevation | Float | 0 | â€” | Shadow lift in dips; 0 = flat; shows best with BackgroundColor set |
-| HeaderPaddingBottom | Float | 4 | â€” | Space below title row |
-| HeaderPaddingHorizontal | Float | 12 | â€” | Left and right inset of title row |
-| HeaderPaddingTop | Float | 8 | â€” | Space above title row |
-| NoDataText | String | No data | â€” | â€” |
+| BackgroundColor | Color | 0 | — | 0 = transparent |
+| ChartType | Int | 0 | 0–10 | 0=Line, 1=Column, 2=Bar horizontal, 3=Pie, 4=Scatter, 5=Bubble, 6=Radar, 7=Combo, 8=CandleStick, 9=Polar Area, 10=Radial |
+| CornerRadius | Float | 0 | — | Rounds the chart card itself; 0 = square; content clips to rounded outline |
+| Elevation | Float | 0 | — | Shadow lift in dips; 0 = flat; shows best with BackgroundColor set |
+| HeaderPaddingBottom | Float | 4 | — | Space below title row |
+| HeaderPaddingHorizontal | Float | 12 | — | Left and right inset of title row |
+| HeaderPaddingTop | Float | 8 | — | Space above title row |
+| NoDataText | String | No data yet | — | — |
 | Palette | String | "" | - | Pipe-separated series colors; empty = built-in palette. The runtime B4A property is a List. |
-| ShowSubtitle | Boolean | False | â€” | â€” |
-| ShowTitle | Boolean | False | â€” | â€” |
-| Subtitle | String | "" | â€” | â€” |
-| SubtitleBold | Boolean | False | â€” | â€” |
-| SubtitleColor | Color | 0 | â€” | 0 = library default, otherwise ARGB color |
+| ShowSubtitle | Boolean | False | — | — |
+| ShowTitle | Boolean | False | — | — |
+| Subtitle | String | "" | — | — |
+| SubtitleBold | Boolean | False | — | — |
+| SubtitleColor | Color | 0 | — | 0 = library default, otherwise ARGB color |
 | SubtitleGravity | Int | 0 | 0 / 1 / 2 | 0=Left, 1=Center, 2=Right |
-| SubtitleSize | Float | 11 | â€” | â€” |
-| Theme | Int | 0 | 0â€“6 | 0=Default, 1=Nightfall Light, 2=Nightfall Dark, 3=Material, 4=Pastel, 5=Cyberpunk, 6=Liberty |
-| Title | String | "" | â€” | â€” |
-| TitleBold | Boolean | False | â€” | â€” |
-| TitleColor | Color | 0 | â€” | 0 = library default, otherwise ARGB color |
+| SubtitleSize | Float | 11 | — | — |
+| Theme | Int | 0 | 0–6 | 0=Default, 1=Nightfall Light, 2=Nightfall Dark, 3=Material, 4=Pastel, 5=Cyberpunk, 6=Liberty |
+| Title | String | "" | — | — |
+| TitleBold | Boolean | False | — | — |
+| TitleColor | Color | 0 | — | 0 = library default, otherwise ARGB color |
 | TitleGravity | Int | 0 | 0 / 1 / 2 | 0=Left, 1=Center, 2=Right |
-| TitleSize | Float | 12 | â€” | â€” |
+| TitleSize | Float | 12 | — | — |
 
 ## Badge
 
 | Property | Type | Default | Values / range | Description |
 |---|---|---:|---|---|
-| BadgeBackgroundColor | Color | 0 | â€” | â€” |
-| BadgeText | String | "" | â€” | â€” |
-| BadgeTextColor | Color | 0 | â€” | â€” |
+| BadgeBackgroundColor | Color | 0 | — | — |
+| BadgeText | String | "" | — | — |
+| BadgeTextColor | Color | 0 | — | — |
 
 ## Legend
 
 | Property | Type | Default | Values / range | Description |
 |---|---|---:|---|---|
 | LegendDirection | Int | 0 | 0 / 1 / 2 | 0=Auto, 1=Left to right, 2=Right to left |
-| LegendDrawInside | Boolean | False | â€” | Draws legend over plot; takes no layout space and does not shrink chart |
-| LegendEnabled | Int | 0 | 0 / 1 / 2 | 0=Auto (one series and all radial charts hide), 1=Always, 2=Never |
-| LegendFontSize | Float | 10 | â€” | â€” |
-| LegendForm | Int | 2 | 0 / 1 / 2 / 3 | 0=Default, 1=Square, 2=Circle, 3=Line; engine does not support ovals/custom glyphs |
-| LegendFormSize | Float | 8 | â€” | â€” |
-| LegendFormToTextSpace | Float | 5 | â€” | â€” |
+| LegendDrawInside | Boolean | False | — | Draws legend over plot; takes no layout space and does not shrink chart |
+| LegendEnabled | Int | 1 | 0 / 1 / 2 | 0=Auto (one series and all radial charts hide), 1=Always, 2=Never |
+| LegendFontSize | Float | 10 | — | — |
+| LegendForm | Int | 1 | 0 / 1 / 2 / 3 | 0=Default, 1=Square, 2=Circle, 3=Line; engine does not support ovals/custom glyphs |
+| LegendFormSize | Float | 8 | — | — |
+| LegendFormToTextSpace | Float | 5 | — | — |
 | LegendOrientation | Int | 0 | 0 / 1 / 2 | 0=Auto by position, 1=Horizontal, 2=Vertical |
 | LegendPosition | Int | 2 | 0 / 1 / 2 / 3 | 0=Right, 1=Left, 2=Bottom, 3=Top |
-| LegendStackSpace | Float | 3 | â€” | â€” |
-| LegendTextColor | Color | 0 | â€” | â€” |
-| LegendXEntrySpace | Float | 6 | â€” | â€” |
-| LegendYEntrySpace | Float | 0 | â€” | â€” |
+| LegendStackSpace | Float | 3 | — | — |
+| LegendTextColor | Color | 0 | — | — |
+| LegendXEntrySpace | Float | 6 | — | — |
+| LegendYEntrySpace | Float | 0 | — | — |
 
 ## Axes and grid
 
 | Property | Type | Default | Values / range | Description |
 |---|---|---:|---|---|
-| AvoidFirstLastClipping | Boolean | False | â€” | â€” |
-| AxisGranularity | Float | 0 | â€” | Minimum interval between axis ticks; 0=auto, 1.0=whole numbers |
-| AxisLineColor | Color | 0 | â€” | â€” |
-| AxisLineWidth | Float | 1 | â€” | â€” |
-| AxisMaximum | Float | 999999 | â€” | Leave default for automatic scaling |
-| AxisMinimum | Float | -999999 | â€” | Leave default for automatic scaling |
-| AxisPrefix | String | "" | â€” | â€” |
-| AxisSuffix | String | "" | â€” | â€” |
-| BorderColor | Color | 0 | â€” | â€” |
-| BorderWidth | Float | 1 | â€” | â€” |
-| ClipValuesToContent | Boolean | False | â€” | â€” |
+| AvoidFirstLastClipping | Boolean | False | — | — |
+| AxisGranularity | Float | 0 | — | Minimum interval between axis ticks; 0=auto, 1.0=whole numbers |
+| AxisLineColor | Color | 0 | — | — |
+| AxisLineWidth | Float | 0.5 | — | — |
+| AxisMaxLabels | Int | 25 | 1 to 500 | Maximum automatic label count for axes |
+| AxisMaximum | Float | 999999 | — | Leave default for automatic scaling |
+| AxisMinLabels | Int | 2 | 1 to 100 | Minimum automatic label count for axes |
+| AxisMinimum | Float | -999999 | — | Leave default for automatic scaling |
+| AxisPrefix | String | "" | — | — |
+| AxisSuffix | String | "" | — | — |
+| BorderColor | Color | 0 | — | — |
+| BorderWidth | Float | 1 | — | — |
+| ClipDataToContent | Boolean | True | — | Clips drawn chart data to the content area |
+| ClipValuesToContent | Boolean | False | — | — |
 | Decimals | Int | -1 | -1 to 8 | -1=automatic |
-| DrawAxisLine | Boolean | True | â€” | â€” |
-| DrawAxisValues | Boolean | True | â€” | â€” |
-| DrawBorders | Boolean | False | â€” | â€” |
-| DrawDashedGrid | Boolean | False | â€” | â€” |
-| DrawGrid | Boolean | True | â€” | â€” |
-| DrawGridBackground | Boolean | False | â€” | â€” |
-| DrawXGrid | Boolean | True | â€” | â€” |
-| DrawYGrid | Boolean | True | â€” | â€” |
-| DrawZeroLine | Boolean | False | â€” | â€” |
-| ExtraBottomOffset | Float | 0 | â€” | â€” |
-| ExtraLeftOffset | Float | 0 | â€” | â€” |
-| ExtraRightOffset | Float | 0 | â€” | â€” |
-| ExtraTopOffset | Float | 0 | â€” | â€” |
-| ForceLabels | Boolean | False | â€” | â€” |
-| GranularityEnabled | Boolean | False | â€” | â€” |
-| GridBackgroundColor | Color | 0 | â€” | â€” |
-| GridColor | Color | 0 | â€” | â€” |
-| GridDashLength | Float | 10 | â€” | â€” |
-| GridDashSpace | Float | 5 | â€” | â€” |
-| InvertedY | Boolean | False | â€” | â€” |
-| KeepPositionOnRotation | Boolean | False | â€” | â€” |
-| LabelCount | Int | 6 | 2 to 20 | â€” |
-| ShowRightAxis | Boolean | False | â€” | â€” |
-| SpaceBottom | Float | 10 | â€” | â€” |
-| SpaceMax | Float | 0 | â€” | â€” |
-| SpaceMin | Float | 0 | â€” | â€” |
-| SpaceTop | Float | 10 | â€” | â€” |
-| ThousandSeparator | Boolean | False | â€” | â€” |
-| XAxisPosition | Int | 0 | 0â€“4 | 0=Bottom, 1=Top, 2=Both Sides, 3=Top Inside, 4=Bottom Inside |
-| XLabelAngle | Float | 0 | â€” | Clockwise degrees; negative values rotate counter-clockwise |
-| XTitle | String | "" | â€” | â€” |
-| XTitleColor | Color | 0 | â€” | â€” |
-| XTitleSize | Float | 11 | â€” | â€” |
+| DrawAxisLine | Boolean | True | — | — |
+| DrawAxisValues | Boolean | True | — | — |
+| DrawBorders | Boolean | False | — | — |
+| DrawDashedGrid | Boolean | False | — | — |
+| DrawGrid | Boolean | True | — | — |
+| DrawGridBackground | Boolean | False | — | — |
+| DrawXGrid | Boolean | True | — | — |
+| DrawYGrid | Boolean | True | — | — |
+| DrawZeroLine | Boolean | False | — | — |
+| ExtraBottomOffset | Float | 0 | — | — |
+| ExtraLeftOffset | Float | 0 | — | — |
+| ExtraRightOffset | Float | 0 | — | — |
+| ExtraTopOffset | Float | 0 | — | — |
+| ForceLabels | Boolean | False | — | — |
+| GranularityEnabled | Boolean | False | — | — |
+| GridBackgroundColor | Color | 0 | — | — |
+| GridColor | Color | 0 | — | — |
+| GridDashLength | Float | 10 | — | — |
+| GridDashSpace | Float | 5 | — | — |
+| GridLineWidth | Float | 0.5 | — | Axis grid line stroke width in dips |
+| InvertedY | Boolean | False | — | — |
+| KeepPositionOnRotation | Boolean | False | — | — |
+| LabelCount | Int | 6 | 2 to 20 | — |
+| ShowRightAxis | Boolean | False | — | — |
+| SpaceBottom | Float | 10 | — | — |
+| SpaceMax | Float | 0 | — | — |
+| SpaceMin | Float | 0 | — | — |
+| SpaceTop | Float | 10 | — | — |
+| ThousandSeparator | Boolean | False | — | — |
+| XAxisPosition | Int | 1 | 0–4 | 0=Bottom, 1=Top, 2=Both Sides, 3=Top Inside, 4=Bottom Inside |
+| XLabelAngle | Float | 0 | — | Clockwise degrees; negative values rotate counter-clockwise |
+| XTitle | String | "" | — | — |
+| XTitleColor | Color | 0 | — | — |
+| XTitleSize | Float | 11 | — | — |
+| YLabelAngle | Float | 0 | — | Y-axis label rotation angle in degrees |
 | YLabelPosition | Int | 0 | 0 / 1 | 0=Outside chart, 1=Inside chart |
-| YTitle | String | "" | â€” | â€” |
-| YTitleColor | Color | 0 | â€” | â€” |
+| YTitle | String | "" | — | — |
+| YTitleColor | Color | 0 | — | — |
 | YTitlePosition | Int | 1 | 0 / 1 / 2 | 0=Top left, 1=Left vertical, 2=Right vertical |
-| YTitleSize | Float | 11 | â€” | â€” |
-| ZeroLineColor | Color | 0 | â€” | â€” |
-| ZeroLineWidth | Float | 1 | â€” | â€” |
+| YTitleSize | Float | 11 | — | — |
+| ZeroLineColor | Color | 0 | — | — |
+| ZeroLineWidth | Float | 0.5 | — | — |
 
 ## Value labels
 
 | Property | Type | Default | Values / range | Description |
 |---|---|---:|---|---|
-| DrawValues | Boolean | False | â€” | â€” |
+| DrawValues | Boolean | True | — | — |
 | ValueAlign | Int | 1 | 0 / 1 / 2 | Horizontal anchor: 0=Left, 1=Center, 2=Right; pie and radar always center |
-| ValueAngle | Float | 0 | â€” | Clockwise degrees; negative values rotate counter-clockwise |
-| ValueFontSize | Float | 10 | â€” | â€” |
-| ValueTextColor | Color | 0 | â€” | â€” |
+| ValueAngle | Float | 0 | — | Clockwise degrees; negative values rotate counter-clockwise |
+| ValueFontSize | Float | 7 | — | — |
+| ValueTextColor | Color | 0 | — | — |
 
 ## Line, fill and markers
 
 | Property | Type | Default | Values / range | Description |
 |---|---|---:|---|---|
-| CircleHoleRadius | Float | -1 | â€” | -1 = half the point radius |
-| CircleRadius | Float | 3 | â€” | â€” |
-| CubicIntensity | Float | 0.2 | â€” | â€” |
-| DrawCirclesEnabled | Boolean | True | â€” | â€” |
-| DrawFilledEnabled | Boolean | False | â€” | â€” |
-| DrawHighlightCircle | Boolean | False | â€” | â€” |
-| FillAlpha | Int | 65 | 0 to 255 | â€” |
-| FillBaseline | Float | 0 | â€” | â€” |
-| FillBaselineEnabled | Boolean | False | â€” | Fills to FillBaseline instead of zero |
-| FillColor | Color | 0 | â€” | 0 = reuse series color |
-| FillGradient | Boolean | False | â€” | â€” |
-| HighlightCircleRadius | Float | 5 | â€” | â€” |
-| LineMode | Int | 2 | 0 / 1 / 2 / 3 | 0=Linear, 1=Stepped, 2=Cubic Bezier, 3=Horizontal Bezier |
-| LineWidth | Float | 2 | â€” | â€” |
+| CircleHoleColor | Color | 0 | — | 0 = white (MPAndroidChart default) |
+| CircleHoleRadius | Float | 2 | — | Point hole radius in dips |
+| CircleRadius | Float | 4 | — | — |
+| CubicIntensity | Float | 0.2 | — | — |
+| DrawCirclesEnabled | Boolean | True | — | — |
+| DrawFilledEnabled | Boolean | False | — | — |
+| DrawHighlightCircle | Boolean | False | — | — |
+| DrawHorizontalHighlightIndicator | Boolean | True | — | Enables horizontal highlight crosshair line |
+| DrawVerticalHighlightIndicator | Boolean | True | — | Enables vertical highlight crosshair line |
+| FillAlpha | Int | 85 | 0 to 255 | — |
+| FillBaseline | Float | 0 | — | — |
+| FillBaselineEnabled | Boolean | False | — | Fills to FillBaseline instead of zero |
+| FillColor | Color | 0 | — | 0 = reuse series color |
+| FillGradient | Boolean | False | — | — |
+| HighlightCircleRadius | Float | 5 | — | — |
+| HighlightColor | Color | 0 | — | Highlight indicator stroke/overlay color (0 = default) |
+| HighlightLineWidth | Float | 0.5 | — | Crosshair highlight line width in dips |
+| LineMode | Int | 0 | 0 / 1 / 2 / 3 | 0=Linear, 1=Stepped, 2=Cubic Bezier, 3=Horizontal Bezier |
+| LineWidth | Float | 1 | — | — |
 
 ## Bars
 
 | Property | Type | Default | Values / range | Description |
 |---|---|---:|---|---|
-| BarBorderColor | Color | 0 | â€” | â€” |
-| BarBorderWidth | Float | 0 | â€” | â€” |
-| BarCornerRadius | Float | 0 | â€” | â€” |
+| BarBorderColor | Color | 0 | — | — |
+| BarBorderWidth | Float | 0 | — | — |
+| BarCornerRadius | Float | 0 | — | — |
 | BarCornerStyle | Int | 0 | 0 / 1 | 0=Rounds every corner, 1=Rounds outer tip only and keeps axis foot square |
-| BarGradient | Boolean | False | â€” | â€” |
-| BarShadowColor | Color | 0 | â€” | â€” |
-| BarSpace | Float | 0.05 | â€” | â€” |
+| BarGradient | Boolean | False | — | — |
+| BarShadowColor | Color | 0 | — | — |
+| BarSpace | Float | 0.05 | — | — |
 | BarWidth | Float | 0.85 | 0.0 to 1.0 | Width relative to category slot |
-| DrawBarShadow | Boolean | False | â€” | â€” |
-| DrawValueAboveBar | Boolean | True | â€” | True=values above bars; False=inside |
-| DrawWholeStack | Boolean | True | â€” | False=label only total on top of stacked bar |
-| GroupSpace | Float | 0.2 | â€” | â€” |
-| HighlightAlpha | Int | 120 | 0 to 255 | â€” |
-| HighlightFullBar | Boolean | False | â€” | Tapping a stacked bar highlights the entire bar |
-| PillShape | Boolean | False | â€” | Bars, columns and stacked sections as rounded pill/capsule shapes |
-| Stacked | Boolean | False | â€” | False: list value is summed into one bar |
-| StackGap | Float | 0 | â€” | Gap between stacked sections in dips; handbook notes 3.5 default when PillShape enabled |
-| StackLabels | String | "" | â€” | Comma-separated legend labels for stacked bars |
-| StackSectionsRounded | Boolean | False | â€” | Rounds every section instead of only the tip |
+| DrawBarShadow | Boolean | False | — | — |
+| DrawValueAboveBar | Boolean | True | — | True=values above bars; False=inside |
+| DrawWholeStack | Boolean | True | — | False=label only total on top of stacked bar |
+| FitBars | Boolean | False | — | Adds half-bar width padding to X-axis bounds so edge bars are not clipped |
+| GroupSpace | Float | 0.2 | — | — |
+| HighlightAlpha | Int | 120 | 0 to 255 | — |
+| HighlightFullBar | Boolean | False | — | Tapping a stacked bar highlights the entire bar |
+| PillShape | Boolean | False | — | Bars, columns and stacked sections as rounded pill/capsule shapes |
+| Stacked | Boolean | False | — | False: list value is summed into one bar |
+| StackGap | Float | 0 | — | Gap between stacked sections in dips; handbook notes 3.5 default when PillShape enabled |
+| StackLabels | String | "" | — | Comma-separated legend labels for stacked bars |
+| StackSectionsRounded | Boolean | False | — | Rounds every section instead of only the tip |
 
 ## Pie, donut and polar
 
 | Property | Type | Default | Values / range | Description |
 |---|---|---:|---|---|
-| BorderRadius | Float | 0 | â€” | Universal corner radius for bar corners and pie/polar slice corners in dips |
-| CenterOffsetY | Float | 0 | â€” | Shifts center text block vertically; positive moves down |
-| CenterSubtext | String | "" | â€” | â€” |
-| CenterText | String | "" | â€” | â€” |
-| DrawEntryLabels | Boolean | False | â€” | â€” |
-| DrawRoundedSlices | Boolean | False | â€” | â€” |
-| DrawSlicesUnderHole | Boolean | False | â€” | â€” |
-| EntryLabelColor | Color | 0 | â€” | â€” |
-| HoleColor | Color | 0 | â€” | â€” |
-| HoleRadius | Float | 55 | 0 to 90 | â€” |
-| IsDonut | Boolean | False | â€” | â€” |
-| MaxAngle | Float | 360 | â€” | â€” |
-| MinAngleForSlices | Float | 0 | â€” | Slices smaller than this angle still draw at this size |
-| PadAngle | Float | 0 | â€” | Angular gap between pie/polar slices in degrees |
-| PieHighlightColor | Color | 0 | â€” | â€” |
-| PieMaxVisibleCount | Int | 0 | â€” | Hides value labels past this slice count; 0=no limit |
-| RotationAngle | Float | 0 | â€” | â€” |
-| RotationEnabled | Boolean | True | â€” | â€” |
-| SelectionShift | Float | 9 | â€” | Distance tapped pie slice pops out |
-| SliceCornerRadius | Float | 0 | â€” | Rounded corner radius for pie/polar slices in dips |
-| SliceGradient | Boolean | False | â€” | â€” |
-| SliceSpace | Float | 2 | â€” | â€” |
-| TransparentCircleAlpha | Int | 105 | 0 to 255 | â€” |
-| TransparentCircleColor | Color | 0 | â€” | â€” |
-| TransparentCircleRadius | Float | 61 | â€” | â€” |
-| UsePercentValues | Boolean | False | â€” | Pie values render as percentages of total |
-| UseValueColorForLine | Boolean | False | â€” | â€” |
-| ValueLineColor | Color | 0 | â€” | â€” |
-| ValueLinePart1Length | Float | 0.3 | â€” | â€” |
-| ValueLinePart1OffsetPercentage | Float | 75 | â€” | â€” |
-| ValueLinePart2Length | Float | 0.4 | â€” | â€” |
-| ValueLineVariableLength | Boolean | True | â€” | â€” |
-| ValueLineWidth | Float | 1 | â€” | â€” |
+| AutomaticallyDisableSliceSpacing | Boolean | False | — | Disables slice spacing automatically when space exceeds smallest slice angle |
+| BorderRadius | Float | 0 | — | Universal corner radius for bar corners and pie/polar slice corners in dips |
+| CenterOffsetY | Float | 0 | — | Shifts center text block vertically; positive moves down |
+| CenterSubtext | String | "" | — | — |
+| CenterText | String | "" | — | — |
+| DrawCenterText | Boolean | True | — | Controls whether pie/radial center text is drawn |
+| DrawEntryLabels | Boolean | True | — | — |
+| DrawRoundedSlices | Boolean | False | — | — |
+| DrawSlicesUnderHole | Boolean | False | — | — |
+| EntryLabelColor | Color | 0 | — | — |
+| HoleColor | Color | 0 | — | — |
+| HoleRadius | Float | 50 | 0 to 90 | — |
+| IsDonut | Boolean | True | — | — |
+| MaxAngle | Float | 360 | — | — |
+| MinAngleForSlices | Float | 0 | — | Slices smaller than this angle still draw at this size |
+| PadAngle | Float | 0 | — | Angular gap between pie/polar slices in degrees |
+| PieHighlightColor | Color | 0 | — | — |
+| PieMaxVisibleCount | Int | 0 | — | Hides value labels past this slice count; 0=no limit |
+| RotationAngle | Float | -999999 | — | -999999 = auto (270 for Pie/Polar/Radar, 0 for Radial) |
+| RotationEnabled | Boolean | True | — | — |
+| RoundedSlicesReversed | Boolean | False | — | Reverses rounded slice end caps so the leading edge rounds instead |
+| SelectionShift | Float | 9 | — | Distance tapped pie slice pops out |
+| SliceCornerRadius | Float | 0 | — | Rounded corner radius for pie/polar slices in dips |
+| SliceGradient | Boolean | False | — | — |
+| SliceSpace | Float | 0 | — | — |
+| TransparentCircleAlpha | Int | 105 | 0 to 255 | — |
+| TransparentCircleClippedToSlices | Boolean | False | — | Clips the pie transparent inner ring strictly to the drawn slices |
+| TransparentCircleColor | Color | 0 | — | — |
+| TransparentCircleRadius | Float | 55 | — | — |
+| UsePercentValues | Boolean | False | — | Pie values render as percentages of total |
+| UseValueColorForLine | Boolean | False | — | — |
+| ValueLineColor | Color | 0 | — | — |
+| ValueLinePart1Length | Float | 0.3 | — | — |
+| ValueLinePart1OffsetPercentage | Float | 75 | — | — |
+| ValueLinePart2Length | Float | 0.4 | — | — |
+| ValueLineVariableLength | Boolean | True | — | — |
+| ValueLineWidth | Float | 1 | — | — |
 | XValuePosition | Int | 0 | 0 / 1 | 0=Inside slice, 1=Outside with leader line |
 | YValuePosition | Int | 0 | 0 / 1 | 0=Inside slice, 1=Outside with leader line |
 
@@ -242,110 +257,115 @@ These eight entries are confirmed in the current `SithasoMPACharts.xml` for clas
 
 | Property | Type | Default | Values / range | Description |
 |---|---|---:|---|---|
-| NormalizeBubbleSize | Boolean | True | â€” | â€” |
-| ScatterHoleColor | Color | 0 | â€” | â€” |
-| ScatterHoleRadius | Float | 0 | â€” | â€” |
-| ScatterShape | Int | 1 | 0â€“6 | 0=Square, 1=Circle, 2=Triangle, 3=Cross, 4=X, 5=Chevron Up, 6=Chevron Down |
-| ScatterShapeSize | Float | 8 | â€” | â€” |
+| NormalizeBubbleSize | Boolean | True | — | — |
+| ScatterHoleColor | Color | 0 | — | — |
+| ScatterHoleRadius | Float | 0 | — | — |
+| ScatterShape | Int | 0 | 0–6 | 0=Square, 1=Circle, 2=Triangle, 3=Cross, 4=X, 5=Chevron Up, 6=Chevron Down |
+| ScatterShapeSize | Float | 7.5 | — | — |
 
 ## Radar and web
 
 | Property | Type | Default | Values / range | Description |
 |---|---|---:|---|---|
-| DrawWebEnabled | Boolean | True | â€” | â€” |
-| RadarCornerRadius | Float | 0 | â€” | â€” |
-| RadarHaloAlpha | Int | 76 | 0 to 255 | â€” |
-| RadarHaloFillColor | Color | 0 | â€” | â€” |
-| RadarHaloInnerRadius | Float | 3 | â€” | â€” |
-| RadarHaloOuterRadius | Float | 4 | â€” | â€” |
-| RadarHaloStrokeColor | Color | 0 | â€” | â€” |
-| RadarHaloStrokeWidth | Float | 2 | â€” | â€” |
-| SkipWebLineCount | Int | 0 | â€” | â€” |
-| WebAlpha | Int | 40 | 0 to 255 | â€” |
-| WebColor | Color | 0 | â€” | â€” |
-| WebColorInner | Color | 0 | â€” | 0 = mirror WebColor |
-| WebLineWidth | Float | 1 | â€” | â€” |
-| WebLineWidthInner | Float | -1 | â€” | -1 = mirror WebLineWidth |
+| DrawWebEnabled | Boolean | True | — | — |
+| RadarCornerRadius | Float | 0 | — | — |
+| RadarHaloAlpha | Int | 76 | 0 to 255 | — |
+| RadarHaloFillColor | Color | 0 | — | — |
+| RadarHaloInnerRadius | Float | 3 | — | — |
+| RadarHaloOuterRadius | Float | 4 | — | — |
+| RadarHaloStrokeColor | Color | 0 | — | — |
+| RadarHaloStrokeWidth | Float | 2 | — | — |
+| SkipWebLineCount | Int | 0 | — | — |
+| WebAlpha | Int | 150 | 0 to 255 | — |
+| WebColor | Color | 0 | — | — |
+| WebColorInner | Color | 0 | — | 0 = mirror WebColor |
+| WebLineWidth | Float | 1.5 | — | — |
+| WebLineWidthInner | Float | 0.75 | — | — |
 
 ## Radial and rings
 
 | Property | Type | Default | Values / range | Description |
 |---|---|---:|---|---|
-| RadialDashed | Boolean | False | â€” | Dashes value arcs using RingDashLength/RingDashSpace; False=solid |
-| RingCenterImageSize | Float | 64 | â€” | Center image size in hollow; 0=hide |
-| RingDashLength | Float | 4 | â€” | Dash segment length; applies only when RadialDashed=True |
-| RingDashSpace | Float | 4 | â€” | Gap between dashes; applies only when RadialDashed=True |
-| RingEndLabels | Boolean | False | â€” | Draws name and value stacked top-left in series colors |
-| RingGap | Float | 8 | â€” | Space between radial rings |
-| RingGradient | Boolean | False | â€” | Fades each value arc from series color to lighter tint along sweep |
+| RadialDashed | Boolean | False | — | Dashes value arcs using RingDashLength/RingDashSpace; False=solid |
+| RingCenterImageSize | Float | 64 | — | Center image size in hollow; 0=hide |
+| RingDashLength | Float | 4 | — | Dash segment length; applies only when RadialDashed=True |
+| RingDashSpace | Float | 4 | — | Gap between dashes; applies only when RadialDashed=True |
+| RingEndLabels | Boolean | False | — | Draws name and value stacked top-left in series colors |
+| RingGap | Float | 8 | — | Space between radial rings |
+| RingGradient | Boolean | False | — | Fades each value arc from series color to lighter tint along sweep |
 | RingLineCap | Int | 1 | 0 / 1 | 0=Butt, 1=Round; dashed arcs always use butt |
-| RingWidth | Float | 16 | â€” | Stroke width of each radial ring |
+| RingWidth | Float | 16 | — | Stroke width of each radial ring |
 
 ## Candlestick
 
 | Property | Type | Default | Values / range | Description |
 |---|---|---:|---|---|
-| CandleBarSpace | Float | 0.1 | â€” | â€” |
-| CandleDecreasingColor | Color | 0 | â€” | 0=red |
-| CandleIncreasingColor | Color | 0 | â€” | 0=green |
-| CandleIncreasingFill | Boolean | False | â€” | â€” |
-| CandleNeutralColor | Color | 0 | â€” | â€” |
-| CandleShadowColor | Color | 0 | â€” | 0=same as candle |
-| CandleShadowWidth | Float | 1.5 | â€” | â€” |
-| ShowCandleBar | Boolean | True | â€” | False draws wicks only |
+| CandleBarSpace | Float | 0.1 | — | — |
+| CandleDecreasingColor | Color | 0 | — | 0=red |
+| CandleIncreasingColor | Color | 0 | — | 0=green |
+| CandleIncreasingFill | Boolean | False | — | — |
+| CandleNeutralColor | Color | 0 | — | — |
+| CandleShadowColor | Color | 0 | — | 0=default/neutral; see CandleShadowColorSameAsCandle |
+| CandleShadowColorSameAsCandle | Boolean | False | — | Draws candlestick wicks in each candle's increasing/decreasing/neutral color |
+| CandleShadowWidth | Float | 1.5 | — | — |
+| ShowCandleBar | Boolean | True | — | False draws wicks only |
 
 ## Touch, zoom and animation
 
 | Property | Type | Default | Values / range | Description |
 |---|---|---:|---|---|
-| AllowZoom | Boolean | True | â€” | â€” |
-| Animate | Boolean | True | â€” | â€” |
-| AnimateXYEnabled | Boolean | False | â€” | â€” |
-| AnimationDuration | Int | 650 | â€” | â€” |
-| AnimationEasing | Int | 5 | 0â€“27 | 5=EaseOutCubic default; 3=EaseInOutQuad; 23=EaseOutBack; 26=EaseOutBounce |
-| AutoScaleMinMax | Boolean | False | â€” | Rescales Y to visible window while panning |
-| DoubleTapZoom | Boolean | True | â€” | â€” |
-| DragDecelerationEnabled | Boolean | True | â€” | Fling momentum after drag; False stops chart immediately |
-| DragDecelerationFriction | Float | 0.9 | â€” | â€” |
-| DragEnabled | Boolean | True | â€” | â€” |
-| DragXEnabled | Boolean | True | â€” | â€” |
-| DragYEnabled | Boolean | True | â€” | â€” |
-| DrawMarkers | Boolean | True | â€” | â€” |
-| HardwareAcceleration | Boolean | True | â€” | â€” |
-| HighlightPerDrag | Boolean | True | â€” | â€” |
-| Loading | Boolean | False | â€” | â€” |
-| LoadingText | String | "" | â€” | â€” |
-| MaxHighlightDistance | Float | 500 | â€” | â€” |
-| MinOffset | Float | 0 | â€” | â€” |
-| PillMarkerEnabled | Boolean | False | â€” | â€” |
-| ScaleXEnabled | Boolean | True | â€” | â€” |
-| ScaleYEnabled | Boolean | True | â€” | â€” |
+| AllowZoom | Boolean | True | — | — |
+| Animate | Boolean | False | — | — |
+| AnimateXYEnabled | Boolean | False | — | — |
+| AnimationDuration | Int | 650 | — | — |
+| AnimationEasing | Int | 5 | 0–27 | 5=EaseOutCubic default; 3=EaseInOutQuad; 23=EaseOutBack; 26=EaseOutBounce |
+| AutoScaleMinMax | Boolean | False | — | Rescales Y to visible window while panning |
+| DecimationEnabled | Boolean | False | — | Enables decimation of points sharing a pixel column on large datasets |
+| DoubleTapZoom | Boolean | True | — | — |
+| DragDecelerationEnabled | Boolean | True | — | Fling momentum after drag; False stops chart immediately |
+| DragDecelerationFriction | Float | 0.9 | — | — |
+| DragEnabled | Boolean | True | — | — |
+| DragXEnabled | Boolean | True | — | — |
+| DragYEnabled | Boolean | True | — | — |
+| DrawMarkers | Boolean | True | — | — |
+| HardwareAcceleration | Boolean | True | — | — |
+| HighlightPerDrag | Boolean | True | — | — |
+| Loading | Boolean | False | — | — |
+| LoadingText | String | "" | — | — |
+| MaxHighlightDistance | Float | 500 | — | — |
+| MinOffset | Float | -1 | — | -1 = engine default (15dp Cartesian, 0dp Pie/Radar) |
+| PillMarkerEnabled | Boolean | False | — | — |
+| PinchZoom | Boolean | False | — | Enables two-finger simultaneous X/Y pinch zoom on cartesian charts |
+| ScaleXEnabled | Boolean | True | — | — |
+| ScaleYEnabled | Boolean | True | — | — |
 
 ## Highlight and selection
 
 | Property | Type | Default | Values / range | Description |
 |---|---|---:|---|---|
-| DashedHighlightLine | Boolean | False | â€” | â€” |
-| HighlightDataSetIndex | Int | 0 | â€” | â€” |
-| HighlightIndex | Float | -1 | â€” | â€” |
-| IgnoreZero | Boolean | False | â€” | When True, entries with value 0 are omitted |
+| DashedHighlightLine | Boolean | False | — | — |
+| HighlightDataSetIndex | Int | 0 | — | — |
+| HighlightIndex | Float | -1 | — | — |
+| HorizontalHighlightSpan | Int | 0 | 0 / 1 / 2 | 0=Full (`HIGHLIGHT_SPAN_FULL`), 1=To entry, 2=From entry |
+| IgnoreZero | Boolean | False | — | When True, entries with value 0 are omitted |
+| VerticalHighlightSpan | Int | 0 | 0 / 1 / 2 | 0=Full (`HIGHLIGHT_SPAN_FULL`), 1=To entry, 2=From entry |
 
 ## Limit lines and background layering
 
 | Property | Type | Default | Values / range | Description |
 |---|---|---:|---|---|
-| DrawGridLinesBehindData | Boolean | True | â€” | â€” |
-| DrawLimitLinesBehindData | Boolean | True | â€” | â€” |
-| LimitLinePosition | Int | 0 | 0 / 1 / 2 / 3 | 0=Left Top, 1=Left Bottom, 2=Right Top, 3=Right Bottom |
+| DrawGridLinesBehindData | Boolean | True | — | — |
+| DrawLimitLinesBehindData | Boolean | False | — | — |
+| LimitLinePosition | Int | 2 | 0–3 | Default label position (`LIMIT_LINE_POS_*`): 0=Left Top, 1=Left Bottom, 2=Right Top, 3=Right Bottom |
 
-`AddLimitLine(Label, Value, Color, LineWidth, Dashed)` adds a threshold line using `LimitLinePosition`. `AddLimitLinePosition(Label, Value, Color, LineWidth, Dashed, Position)` overrides the position for one line. Use `LIMIT_LINE_POS_*` constants rather than numeric values. The default is `LIMIT_LINE_POS_LEFT_TOP`; pass an empty label when the text would collide with data labels. See `axes-and-formatting.md`.
+`AddLimitLine(Label, Value, Color, LineWidth, Dashed)` adds a threshold line using `LimitLinePosition` (default `LIMIT_LINE_POS_RIGHT_TOP`); `AddLimitLinePosition(..., Position)` overrides placement per line, and `RemoveLimitLine(Label)` removes matching lines. See `axes-and-formatting.md`.
 
 ## Designer preview
 
 | Property | Type | Default | Values / range | Description |
 |---|---|---:|---|---|
-| SampleLabels | String | Jan,Feb,Mar,Apr | â€” | Designer preview data only |
-| SampleValues | String | 10,25,18,40 | â€” | Designer preview data only |
+| SampleLabels | String | Jan,Feb,Mar,Apr | — | Designer preview data only |
+| SampleValues | String | 10,25,18,40 | — | Designer preview data only |
 
 ## Constants
 
@@ -430,6 +450,31 @@ All numeric values below are handbook encodings. Use named constants in B4A sour
 | Bar corner | BAR_CORNER_TIP | 1 |
 | Ring cap | RING_CAP_BUTT | 0 |
 | Ring cap | RING_CAP_ROUND | 1 |
+| Axis side | AXIS_LEFT | 0 |
+| Axis side | AXIS_RIGHT | 1 |
+| Series draw type | SERIES_DEFAULT | -1 |
+| Series draw type | SERIES_LINE | 0 |
+| Series draw type | SERIES_BAR | 1 |
+| Series draw type | SERIES_SCATTER | 4 |
+| Series draw type | SERIES_BUBBLE | 5 |
+| Series draw type | SERIES_CANDLE | 8 |
+| Limit line position | LIMIT_LINE_POS_LEFT_TOP | 0 |
+| Limit line position | LIMIT_LINE_POS_LEFT_BOTTOM | 1 |
+| Limit line position | LIMIT_LINE_POS_RIGHT_TOP | 2 |
+| Limit line position | LIMIT_LINE_POS_RIGHT_BOTTOM | 3 |
+| Highlight span | HIGHLIGHT_SPAN_FULL | 0 |
+| Highlight span | HIGHLIGHT_SPAN_TO_ENTRY | 1 |
+| Highlight span | HIGHLIGHT_SPAN_FROM_ENTRY | 2 |
+| Nightfall color | NIGHTFALL_ACCENT | 0xFF2FB4B6 |
+| Nightfall color | NIGHTFALL_CORAL | 0xFFF97066 |
+| Nightfall color | NIGHTFALL_AMBER | 0xFFF5B041 |
+| Nightfall color | NIGHTFALL_VIOLET | 0xFF8B7CF6 |
+| Nightfall color | NIGHTFALL_GREEN | 0xFF5DD39E |
+| Nightfall color | NIGHTFALL_CARD | 0xFFFFFFFF |
+| Nightfall color | NIGHTFALL_TEXT | 0xFF0F172A |
+| Nightfall color | NIGHTFALL_MUTED | 0xFF64748B |
+| Nightfall color | NIGHTFALL_GRID | 0xFFE2E8F0 |
+| Nightfall color | NIGHTFALL_TRACK | 0xFFEEF2F7 |
 
 ### Animation easing
 | Constant | Value |
@@ -507,6 +552,11 @@ Declare optional handlers as `Sub Chart_<EventName>` in the Activity. The handbo
 | RingEndLabels, RingCenterImage | v10.10 | CenterText only |
 | PillShape, StackGap | v10.10 | BarCornerRadius with a large value |
 | HighlightIndex (programmatic) | v10.12 | Touch only |
+| LimitLinePosition, AddLimitLinePosition, RemoveLimitLine | v10.20 | Unlabeled `AddLimitLine` |
+| VerticalHighlightSpan, HorizontalHighlightSpan, HighlightColor, HighlightLineWidth | v10.20 | Default highlight crosshair |
+| FitBars, PinchZoom, DecimationEnabled, ClipDataToContent, AxisMinLabels, AxisMaxLabels, GridLineWidth, YLabelAngle, CircleHoleColor | v10.20 | Manual offsets / `GetNativeChart` |
+| AutomaticallyDisableSliceSpacing, DrawCenterText, RoundedSlicesReversed, TransparentCircleClippedToSlices, CandleShadowColorSameAsCandle | v10.20 | Manual slice spacing / `GetNativeChart` |
+| AnimateValue, CenterViewToY, MoveViewTo, SetVisibleXRangeMinimum/Maximum, UpdateEntry, AddMapEntries, SetDataSet* / GetDataSet* helpers, SaveToPath, ViewImage | v10.20 | `GetNativeChart` / manual rebuild |
 
 ## Important interpretation notes
 

@@ -63,7 +63,7 @@ Both are evaluation specifications, not evidence that a model passed. Their proc
 
 A runnable B4A challenge/reference implementation is included in tests/b4a/IndependentEnergyDashboard.b4a, with its prompt, acceptance criteria and manual test procedure in tests/b4a/INDEPENDENT-ENERGY-DASHBOARD.md. It creates a three-chart renewable-energy dashboard without using a numbered demo module as its implementation template. The project compiles with B4ABuilder 14.20 as a debug APK; the user reported it ran well on 2026-11-21 (device/OS details not recorded).
 
-A second blind independent-creation project, tests/b4a/ClinicAppointmentDashboard.b4a, builds a three-chart clinic dashboard (daily appointments, department mix and no-show rate) from a fresh prompt. It compiles with B4ABuilder 14.20 and passed an Android 16/API 36 emulator check: all three charts rendered, scrolling worked, and LogCat was clean. The user also ran the seven-test `ChartSmokeTests` harness and reported a satisfactory pass, including the `ResetProperties` reuse check. The no-show chart uses `ValueAngle = -45` for its dense data labels and an unlabeled target line. In the historical build, limit-line text placement could collide with the last value label; the current wrapper also provides configurable `LimitLinePosition` and `AddLimitLinePosition`. The canonical challenge prompt is in tests/b4a/CLINIC-APPOINTMENT-DASHBOARD.md; the design and build record are in tests/b4a/CLINIC-APPOINTMENT-DASHBOARD-IMPLEMENTATION.md.
+A second blind independent-creation project, tests/b4a/ClinicAppointmentDashboard.b4a, builds a three-chart clinic dashboard (daily appointments, department mix and no-show rate) from a fresh prompt. It compiles with B4ABuilder 14.20 and passed an Android 16/API 36 emulator check: all three charts rendered, scrolling worked, and LogCat was clean. The user also ran the seven-test `ChartSmokeTests` harness and reported a satisfactory pass, including the `ResetProperties` reuse check. The no-show chart uses `ValueAngle = -45` for its dense data labels and an unlabeled target line, because `AddLimitLine` pins its text to `RIGHT_TOP` and that text collided with the last value label. The canonical challenge prompt is in tests/b4a/CLINIC-APPOINTMENT-DASHBOARD.md; the design and build record are in tests/b4a/CLINIC-APPOINTMENT-DASHBOARD-IMPLEMENTATION.md.
 
 ## Evaluation runner
 
@@ -94,6 +94,6 @@ The generated 28-case scoring sheet is `evals/scoring-sheet.md`; the protocol is
 
 ## Source/version scope
 
-The handbook supplied with the repository targets SithasoMPACharts v10.19, B4A 12+ and MPAndroidChart 4.0.1. Always verify the installed library XML and Chart.GetVersion before using version-specific APIs.
+The handbook supplied with the repository targets SithasoMPACharts v10.20, B4A 12+ and MPAndroidChart 4.0.1. Always verify the installed library XML and Chart.GetVersion before using version-specific APIs.
 
 The skill does not claim that its examples have been compiled as part of this documentation publication.
