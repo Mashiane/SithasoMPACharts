@@ -75,7 +75,6 @@ Private Sub BuildChart
 	Chart.BeginUpdate
 	Chart.Title = "24-Hour timeline"
 	Chart.ShowTitle = True
-	Chart.ChartType = Chart.CHART_LINE
 	Chart.XAxisPosition = Chart.XAXIS_BOTTOM
 	Chart.DrawValues = False
 	Chart.LineMode = Chart.MODE_CUBIC_BEZIER

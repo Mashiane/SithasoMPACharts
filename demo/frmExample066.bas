@@ -87,15 +87,12 @@ Private Sub BuildChart
 	Chart.SubtitleSize = 13
 	Chart.BadgeBackgroundColor = 0xFF00F0FF
 	Chart.BadgeTextColor = 0xFF080B10
-	Chart.Title = "Cyberpunk: Budget"
-	Chart.ShowTitle = True
 	Chart.Subtitle = "Share of monthly spend"
 	Chart.ShowSubtitle = True
 	Chart.BarWidth = 0.5
 	Chart.BarCornerRadius = 11
 	Chart.BarGradient = True
 	Chart.DrawBarShadow = True
-	Chart.DrawValues = True
 	Chart.Decimals = 0
 	Chart.AxisSuffix = "%"
 	Chart.DrawAxisValues = False

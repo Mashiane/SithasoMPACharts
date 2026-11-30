@@ -87,8 +87,6 @@ Private Sub BuildChart
 	Chart.SubtitleSize = 13
 	Chart.BadgeBackgroundColor = 0xFFE8F5E9
 	Chart.BadgeTextColor = 0xFF2E7D32
-	Chart.Title = "Material: Spend"
-	Chart.ShowTitle = True
 	Chart.Subtitle = "Stacked, in k€"
 	Chart.ShowSubtitle = True
 	Chart.Stacked = True
@@ -101,8 +99,6 @@ Private Sub BuildChart
 	Chart.AxisMinimum = 0
 	Chart.AxisMaximum = 100
 	Chart.LabelCount = 5
-	Chart.DrawValues = True
-	Chart.DrawWholeStack = True
 	Chart.DrawValueAboveBar = False
 	Chart.ValueFontSize = 9
 	Chart.ValueTextColor = Colors.White

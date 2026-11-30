@@ -87,15 +87,12 @@ Private Sub BuildChart
 	Chart.SubtitleSize = 13
 	Chart.BadgeBackgroundColor = 0xFF00F0FF
 	Chart.BadgeTextColor = 0xFF080B10
-	Chart.Title = "Cyberpunk: ACME Corp"
-	Chart.ShowTitle = True
 	Chart.Subtitle = "5 min candles"
 	Chart.ShowSubtitle = True
 	Chart.BadgeText = "+2.1%"
 	Chart.CandleIncreasingColor = 0xFF00FF66
 	Chart.CandleDecreasingColor = 0xFFFF0055
 	Chart.CandleIncreasingFill = True
-	Chart.CandleShadowWidth = 1.5
 	Chart.CandleBarSpace = 0.25
 	Chart.AxisMinimum = 80
 	Chart.AxisMaximum = 160

@@ -81,12 +81,9 @@ Private Sub BuildChart
 	Chart.TitleBold = True
 	Chart.TitleSize = 17
 	Chart.SubtitleSize = 13
-	Chart.Title = "Pastel: Sessions"
-	Chart.ShowTitle = True
 	Chart.Subtitle = "Last 30 days"
 	Chart.ShowSubtitle = True
 	Chart.Palette = Array As Int(0xFF405980, 0xFF95A57C, 0xFFD9B8A2, 0xFFBF8686, 0xFFB33050)
-	Chart.IsDonut = True
 	Chart.HoleRadius = 72
 	Chart.TransparentCircleRadius = 0
 	Chart.DrawRoundedSlices = True

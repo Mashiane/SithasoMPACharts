@@ -88,8 +88,6 @@ Private Sub BuildChart
 	Chart.SubtitleSize = 13
 	Chart.BadgeBackgroundColor = 0xFF00F0FF
 	Chart.BadgeTextColor = 0xFF080B10
-	Chart.Title = "Cyberpunk: Orders"
-	Chart.ShowTitle = True
 	Chart.Subtitle = "2025 to 2026"
 	Chart.ShowSubtitle = True
 	Chart.BarWidth = 0.55

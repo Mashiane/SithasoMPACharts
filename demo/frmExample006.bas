@@ -76,18 +76,13 @@ Private Sub BuildChart
 	Chart.Title = "Donut"
 	Chart.ShowTitle = True
 	Chart.ChartType = Chart.CHART_PIE
-	Chart.LegendEnabled = Chart.LEGEND_AUTO
 	'
-	Chart.IsDonut = True
 	Chart.HoleRadius = 55
 	Chart.SliceCornerRadius = 8
 	Chart.PadAngle = 3
 	Chart.SliceGradient = True
 	Chart.CenterText = "2024"
-	Chart.DrawValues = True
-	Chart.DrawEntryLabels = True
 	Chart.ValueFontSize = 11
-	Chart.LegendEnabled = Chart.LEGEND_SHOW
 	'
 	Dim DataSetIndex As Int = Chart.AddDataSet("Browser share", 0)
 	Chart.AddLabels(Array As String("Chrome", "Safari", "Firefox", "Other"))

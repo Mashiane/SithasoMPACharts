@@ -83,12 +83,9 @@ Private Sub BuildChart
 	Chart.SubtitleSize = 13
 	Chart.BadgeBackgroundColor = 0xFF00F0FF
 	Chart.BadgeTextColor = 0xFF080B10
-	Chart.Title = "Cyberpunk: Sessions"
-	Chart.ShowTitle = True
 	Chart.Subtitle = "Last 30 days"
 	Chart.ShowSubtitle = True
 	Chart.Palette = Array As Int(0xFF00F0FF, 0xFFFF0055, 0xFFFFE600, 0xFF7928CA, 0xFF00FF66)
-	Chart.IsDonut = True
 	Chart.HoleRadius = 72
 	Chart.TransparentCircleRadius = 0
 	Chart.DrawRoundedSlices = True

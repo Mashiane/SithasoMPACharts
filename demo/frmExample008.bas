@@ -80,7 +80,6 @@ Private Sub BuildChart
 	Chart.LegendEnabled = Chart.LEGEND_AUTO
 	Chart.XTitle = "Period"
 	Chart.YTitle = "Value"
-	Chart.DrawValues = True
 '
 	Dim DS0 As Int = Chart.AddDataSet("Campaigns", 0)
 	Dim Pts As List = Array(Array As Double(1, 3, 8), Array As Double(2, 5, 14), Array As Double(4, 4, 11), Array As Double(6, 8, 20), Array As Double(8, 6, 16))

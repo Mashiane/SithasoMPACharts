@@ -83,7 +83,6 @@ Private Sub BuildChart
 	Chart.YTitle = "Value"
 	Chart.BarBorderWidth = 2
 	Chart.BarBorderColor = Colors.RGB(15, 23, 42)
-	Chart.DrawValues = True
 '
 	Dim DS0 As Int = Chart.AddDataSet("2024", 0)
 	Chart.AddValues(DS0, Array As Double(14, 22, 18, 29))

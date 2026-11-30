@@ -75,9 +75,7 @@ Private Sub BuildChart
 	Chart.BeginUpdate
 	Chart.ChartType = Chart.CHART_RADIAL
 	Chart.DrawValues = False
-	Chart.RingWidth = 16
 	Chart.RingGradient = True
-	Chart.RingLineCap = Chart.RING_CAP_ROUND
 	Chart.RingEndLabels = True
 	Chart.MaxAngle = 270
 	Chart.RotationAngle = 315
@@ -87,7 +85,6 @@ Private Sub BuildChart
 	Chart.CenterSubtext = "78%"
 	Chart.CenterOffsetY = -8
 	' Chart.RingCenterImage = LoadBitmap(File.DirAssets, "clock.png") ' Optional
-	Chart.RingCenterImageSize = 64
 
 	Dim DS0 As Int = Chart.AddDataSet("CPU", 0)
 	Chart.AddLabels(Array As String("CPU Usage"))

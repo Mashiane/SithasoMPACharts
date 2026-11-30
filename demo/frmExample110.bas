@@ -77,18 +77,14 @@ Private Sub BuildChart
 	Chart.ShowTitle = True
 	Chart.ChartType = Chart.CHART_RADIAL
 	Chart.DrawValues = False
-	Chart.LegendEnabled = Chart.LEGEND_AUTO
 	Chart.XTitle = "Period"
 	Chart.YTitle = "Value"
 	Chart.RingCenterImage = LoadBitmap(File.DirAssets, "clock.png")
 	Chart.RadialDashed = True
-	Chart.RingCenterImageSize = 64
 	Chart.CenterText = "72%"
-	Chart.CenterSubtext = ""
 	Chart.CenterOffsetY = 10
 	Chart.ValueFontSize = 22
 	Chart.LegendEnabled = Chart.LEGEND_HIDE
-	Chart.LegendPosition = Chart.LEGEND_BOTTOM
 '
 	Dim DS0 As Int = Chart.AddDataSet("Time on Task", 0xFF20E647)
 	Chart.AddValues(DS0, Array As Double(72))

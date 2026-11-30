@@ -201,7 +201,6 @@ Sub Activity_Create(FirstTime As Boolean)
     Chart.BeginUpdate
     Chart.Title = "Monthly Visitors"
     Chart.ShowTitle = True
-    Chart.ChartType = Chart.CHART_LINE
     Chart.XAxisPosition = Chart.XAXIS_BOTTOM
     Chart.DrawValues = False
     Chart.XTitle = "Month"
@@ -224,6 +223,7 @@ For Visual Designer placement, add the view in the Designer and declare the gene
 - When reusing a chart for a new type or configuration, call `ResetProperties` before reconfiguring; do not create a second view.
 - The wrapper is a stable host view. Changing ChartType swaps its inner chart. Do not call GetView or RemoveView to switch chart types.
 - Batch setup/data with BeginUpdate and EndUpdate when supported by the target wrapper and verified usage pattern.
+- Omit default-valued properties: do not assign a property whose target value already equals the wrapper's default (or chart-family effective default) on a newly initialized or `ResetProperties` chart. Only emit a default-matching value to override a previously applied `Theme` preset or earlier configuration.
 - Use named constants, not numeric enum values.
 - Preserve negative values and decimals. Do not take absolute values to force a chart to render.
 - Keep category labels aligned with each dataset's values. For scatter/bubble, preserve numeric X/Y coordinates instead of pretending they are category positions.
@@ -271,6 +271,7 @@ For Visual Designer placement, add the view in the Designer and declare the gene
 - B4A smoke-test execution matrix: tests/b4a/TEST-PLAN.md
 - Independent energy dashboard challenge: tests/b4a/INDEPENDENT-ENERGY-DASHBOARD.md
 - Independent energy dashboard B4A project: tests/b4a/IndependentEnergyDashboard.b4a
+- Prompt-generated charts contact sheet (2-page PDF): tests/b4a/PROMPT-CHARTS-CONTACT-SHEET.pdf
 - Blind evaluation batch 01 prompt pack: tests/b4a/BLIND-EVAL-BATCH-01.md
 - Blind evaluation batch 01 results: tests/b4a/BLIND-EVAL-BATCH-01-RESULTS.md
 - Blind evaluation batch 02 prompt pack: tests/b4a/BLIND-EVAL-BATCH-02.md

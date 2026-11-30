@@ -30,7 +30,7 @@ Useful position constants:
 | `XTitleColor`, `YTitleColor` | Color | Caption color; `0` keeps the theme |
 | `XTitleSize`, `YTitleSize` | Float | Caption size |
 | `YTitlePosition` | Int | `YTITLE_TOP`, `YTITLE_LEFT`, `YTITLE_RIGHT` |
-| `XAxisPosition` | Int | `XAXIS_*` constant |
+| `XAxisPosition` | Int | `XAXIS_*` constant (defaults to `XAXIS_TOP` = `1`; set `XAXIS_BOTTOM` = `0` for standard bottom X labels) |
 | `ShowRightAxis` | Boolean | Enable the right Y axis |
 | `YLabelPosition` | Int | `YLABEL_OUTSIDE` / `YLABEL_INSIDE` |
 | `YLabelAngle` | Float | Y-axis label rotation angle in degrees (v10.20+) |
@@ -124,8 +124,6 @@ Do not manually round values to integers to make labels fit; use `Decimals` and 
 ```basic
 Chart.AxisMinimum = 0
 Chart.AxisMaximum = 100
-Chart.SpaceTop = 10
-Chart.SpaceBottom = 10
 Chart.LabelCount = 5
 ```
 
@@ -136,7 +134,6 @@ Chart.LabelCount = 5
 ```basic
 Chart.XLabelAngle = -45
 Chart.AvoidFirstLastClipping = True
-Chart.LabelCount = 6
 ```
 
 Prefer fewer categories, horizontal bars (for many categories), or aggregation over forcing 45° labels onto a phone.
@@ -144,7 +141,6 @@ Prefer fewer categories, horizontal bars (for many categories), or aggregation o
 ### Dense data labels
 
 ```basic
-Chart.DrawValues = True
 Chart.ValueAngle = -45
 Chart.ValueFontSize = 9
 Chart.ExtraRightOffset = 12
@@ -156,7 +152,6 @@ Use `ValueAngle`, not `XLabelAngle`, when the numeric labels on the data points 
 ### Dual axes
 
 ```basic
-Chart.ChartType = Chart.CHART_LINE
 Chart.XAxisPosition = Chart.XAXIS_BOTTOM
 Chart.DrawValues = False
 Chart.ShowRightAxis = True
@@ -183,7 +178,6 @@ Chart.GridBackgroundColor = 0xFFF8F9FA
 Chart.DrawBorders = True
 Chart.BorderColor = Colors.RGB(200, 200, 200)
 Chart.BorderWidth = 1.5
-Chart.DrawAxisLine = True
 Chart.AxisLineColor = Colors.RGB(150, 150, 150)
 Chart.AxisLineWidth = 1
 Chart.DrawZeroLine = True

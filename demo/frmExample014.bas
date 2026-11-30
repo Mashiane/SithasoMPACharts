@@ -76,8 +76,6 @@ Private Sub BuildChart
 	Chart.Title = "Half donut gauge"
 	Chart.ShowTitle = True
 	Chart.ChartType = Chart.CHART_PIE
-	Chart.LegendEnabled = Chart.LEGEND_AUTO
-	Chart.IsDonut = True
 	Chart.HoleRadius = 65
 	Chart.MaxAngle = 180
 	Chart.RotationAngle = 180
@@ -86,10 +84,8 @@ Private Sub BuildChart
 	Chart.SliceCornerRadius = 8
 	Chart.PadAngle = 3
 	Chart.SliceGradient = True
-	Chart.DrawEntryLabels = True
 	Chart.DrawValues = False
 	Chart.ValueFontSize = 11
-	Chart.LegendEnabled = Chart.LEGEND_SHOW
 	Chart.BadgeText = "GAUGE"
 	Chart.BadgeBackgroundColor = Colors.RGB(33, 150, 243)
 	Chart.BadgeTextColor = Colors.White

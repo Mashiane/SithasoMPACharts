@@ -76,22 +76,16 @@ Private Sub BuildChart
 	Chart.Title = "Polar area"
 	Chart.ShowTitle = True
 	Chart.ChartType = Chart.CHART_POLAR_AREA
-	Chart.LegendEnabled = Chart.LEGEND_AUTO
-	Chart.IsDonut = True
 	Chart.HoleRadius = 20
 	Chart.SliceCornerRadius = 8
 	Chart.PadAngle = 3
 	Chart.SliceGradient = True
-	Chart.DrawWebEnabled = True
 	Chart.WebLineWidth = 1.2
 	Chart.WebColor = Colors.ARGB(60, 0, 150, 136)
-	Chart.DrawEntryLabels = True
-	Chart.DrawValues = True
 	Chart.ValueFontSize = 11
 	Chart.BadgeText = "POLAR"
 	Chart.BadgeBackgroundColor = Colors.RGB(0, 150, 136)
 	Chart.BadgeTextColor = Colors.White
-	Chart.LegendEnabled = Chart.LEGEND_SHOW
 	Chart.LegendDrawInside = True
 '
 	Dim DS0 As Int = Chart.AddDataSet("Metrics", 0)

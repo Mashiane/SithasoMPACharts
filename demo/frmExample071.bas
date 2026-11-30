@@ -87,14 +87,11 @@ Private Sub BuildChart
 	Chart.SubtitleSize = 13
 	Chart.BadgeBackgroundColor = 0xFF00F0FF
 	Chart.BadgeTextColor = 0xFF080B10
-	Chart.Title = "Cyberpunk: Growth"
-	Chart.ShowTitle = True
 	Chart.Subtitle = "Bars: users · line: revenue"
 	Chart.ShowSubtitle = True
 	Chart.BarWidth = 0.5
 	Chart.BarCornerRadius = 4
 	Chart.LineWidth = 3
-	Chart.CircleRadius = 4
 	Chart.LineMode = Chart.MODE_CUBIC_BEZIER
 	Chart.AxisMinimum = 0
 	Chart.AxisMaximum = 100

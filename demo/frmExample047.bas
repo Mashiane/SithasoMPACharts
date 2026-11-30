@@ -81,7 +81,6 @@ Private Sub BuildChart
 	Chart.LegendEnabled = Chart.LEGEND_AUTO
 	Chart.XTitle = "Browser"
 	Chart.YTitle = "Market Share (%)"
-	Chart.DrawValues = True
 	Chart.ValueTextColor = Colors.RGB(35, 47, 62)
 	Chart.AxisSuffix = "%"
 '

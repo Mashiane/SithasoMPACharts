@@ -88,8 +88,6 @@ Private Sub BuildChart
 	Chart.SubtitleSize = 13
 	Chart.BadgeBackgroundColor = 0xFFCCFBF1
 	Chart.BadgeTextColor = 0xFF0F766E
-	Chart.Title = "Liberty: Orders"
-	Chart.ShowTitle = True
 	Chart.Subtitle = "2025 to 2026"
 	Chart.ShowSubtitle = True
 	Chart.BarWidth = 0.55

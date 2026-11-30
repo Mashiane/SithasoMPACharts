@@ -78,19 +78,15 @@ Private Sub BuildChart
 	Chart.ChartType = Chart.CHART_BAR
 	Chart.XAxisPosition = Chart.XAXIS_BOTTOM
 	Chart.FitBars = True
-	Chart.LegendEnabled = Chart.LEGEND_AUTO
 	Chart.XTitle = "Value"
 	Chart.YTitle = "Category"
 	Chart.Stacked = True
 	Chart.StackLabels = Array("Direct", "Organic", "Social")
 	Chart.BarCornerRadius = 6
 	Chart.BarWidth = 0.55
-	Chart.DrawValues = True
-	Chart.DrawWholeStack = True
 	Chart.DrawValueAboveBar = False
 	Chart.ValueFontSize = 9
 	Chart.ValueTextColor = Colors.White
-	Chart.LegendEnabled = Chart.LEGEND_SHOW
 	Chart.LegendPosition = Chart.LEGEND_TOP
 '
 	Dim DS0 As Int = Chart.AddDataSet("Traffic", 0)

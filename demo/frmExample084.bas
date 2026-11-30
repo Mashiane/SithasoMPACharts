@@ -85,15 +85,12 @@ Private Sub BuildChart
 	Chart.TitleBold = True
 	Chart.TitleSize = 17
 	Chart.SubtitleSize = 13
-	Chart.Title = "Pastel: Budget"
-	Chart.ShowTitle = True
 	Chart.Subtitle = "Share of monthly spend"
 	Chart.ShowSubtitle = True
 	Chart.BarWidth = 0.5
 	Chart.BarCornerRadius = 11
 	Chart.BarGradient = True
 	Chart.DrawBarShadow = True
-	Chart.DrawValues = True
 	Chart.Decimals = 0
 	Chart.AxisSuffix = "%"
 	Chart.DrawAxisValues = False

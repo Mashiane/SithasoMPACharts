@@ -73,9 +73,6 @@ End Sub
 '
 Private Sub BuildChart
 	Chart.BeginUpdate
-	Chart.Title = "Title and subtitle"
-	Chart.ShowTitle = True
-	Chart.ChartType = Chart.CHART_LINE
 	Chart.XAxisPosition = Chart.XAXIS_BOTTOM
 	Chart.DrawValues = False
 	Chart.LegendEnabled = Chart.LEGEND_AUTO

@@ -63,7 +63,6 @@ Chart.AddValues(Memory, Array As Double(60))
 Dim Disk As Int = Chart.AddDataSet("Disk", 0)
 Chart.AddValues(Disk, Array As Double(45))
 Chart.AddLabels(Array As String("CPU", "Memory", "Disk"))
-Chart.LegendEnabled = Chart.LEGEND_SHOW
 ```
 
 ### Semi or 270° gauge
@@ -79,7 +78,6 @@ Chart.RingLineCap = Chart.RING_CAP_BUTT
 ```basic
 Chart.RadialDashed = True
 Chart.RingDashLength = 6
-Chart.RingDashSpace = 4
 
 ' or:
 Chart.RingGradient = True
@@ -89,7 +87,6 @@ Chart.RingGradient = True
 
 ```basic
 Chart.RingCenterImage = LoadBitmap(File.DirAssets, "gauge.png")
-Chart.RingCenterImageSize = 64
 Chart.RingEndLabels = True
 ```
 
@@ -137,8 +134,6 @@ These are `CHART_PIE` with properties, not separate chart types.
 
 ```basic
 Chart.ChartType = Chart.CHART_PIE
-Chart.DrawValues = True
-Chart.DrawEntryLabels = True
 Chart.SliceCornerRadius = 6
 Chart.PadAngle = 2
 Dim DS As Int = Chart.AddDataSet("Browser share", 0)
@@ -150,7 +145,6 @@ Chart.AddValues(DS, Array As Double(52, 24, 14, 10))
 
 ```basic
 Chart.ChartType = Chart.CHART_PIE
-Chart.IsDonut = True
 Chart.HoleRadius = 55
 Chart.CenterText = "2024"
 ```
@@ -159,7 +153,6 @@ Chart.CenterText = "2024"
 
 ```basic
 Chart.ChartType = Chart.CHART_PIE
-Chart.IsDonut = True
 Chart.HoleRadius = 65
 Chart.MaxAngle = 180
 Chart.RotationAngle = 180
@@ -170,15 +163,12 @@ Chart.CenterSubtext = "SCORE"
 ### Percent donut and slice leaders
 
 ```basic
-Chart.IsDonut = True
 Chart.UsePercentValues = True
-Chart.DrawValues = True
 
 ' leaders:
 Chart.XValuePosition = Chart.VALUE_POS_OUTSIDE
 Chart.YValuePosition = Chart.VALUE_POS_OUTSIDE
 Chart.ValueLineColor = Colors.Gray
-Chart.ValueLineWidth = 1
 ```
 
 Pie integrity: use a pie/donut only for a small number of categories with a common denominator. For many categories or close comparisons, use a ranked horizontal bar chart.
@@ -189,13 +179,10 @@ Pie integrity: use a pie/donut only for a small number of categories with a comm
 
 ```basic
 Chart.ChartType = Chart.CHART_POLAR_AREA
-Chart.IsDonut = True
 Chart.HoleRadius = 28
 Chart.SliceCornerRadius = 8
 Chart.PadAngle = 4
 Chart.SliceGradient = True
-Chart.DrawEntryLabels = True
-Chart.DrawValues = True
 Dim DS As Int = Chart.AddDataSet("Visits", 0)
 Chart.AddValues(DS, Array As Double(42, 38, 33, 29, 25, 21, 17, 13))
 Chart.AddLabels(Array As String("Direct", "Email", "Affiliate", "Video", "Search", "Social", "Display", "Brand"))
@@ -211,9 +198,10 @@ Radar compares a small number of entities across the same ordered dimensions.
 Chart.ChartType = Chart.CHART_RADAR
 Chart.AxisMinimum = 0
 Chart.AxisMaximum = 100
+Chart.LabelCount = 5
+Chart.ForceLabels = True
 Chart.FillAlpha = 56
 Chart.LineWidth = 2.5
-Chart.DrawWebEnabled = True
 Chart.WebLineWidthInner = 3
 Chart.WebColorInner = Colors.RGB(45, 212, 191)
 Chart.WebAlpha = 120
@@ -230,7 +218,7 @@ Radar web and tap halo: `DrawWebEnabled`, `WebLineWidth`, `WebColor`, `WebLineWi
 
 All series must use the same dimension order and a comparable scale. Radar is for profile comparison, not precise value reading.
 
-**Runtime check:** in the batch 03 evaluation, setting `AxisMinimum = 0` and `AxisMaximum = 100` still rendered a 0–150 radar axis. Inspect the actual axis labels after rendering; do not assume the property fixed the scale. If a 0–100 range is required, verify it on the device and treat a mismatch as a library behavior to document, not as a working range.
+**Runtime check:** without `ForceLabels = True`, setting `AxisMinimum = 0` and `AxisMaximum = 100` can still auto-extend the outer web ring to `140` or `150` (seen in batch 03 and v10.20 testing). Set `Chart.LabelCount = 5` (or `6`) together with `Chart.ForceLabels = True` for exact `0–100` ring ticks, and always inspect the rendered axis labels on-device.
 
 ## Hit testing and spin
 
@@ -247,7 +235,6 @@ Switching between radial, pie, polar and radar changes the chart family. Call `R
 Chart.ResetProperties
 Chart.BeginUpdate
 Chart.ChartType = Chart.CHART_PIE
-Chart.IsDonut = True
 Dim DS As Int = Chart.AddDataSet("Share", 0)
 Chart.AddLabels(Array As String("A", "B", "C", "D"))
 Chart.AddValues(DS, Array As Double(40, 30, 20, 10))

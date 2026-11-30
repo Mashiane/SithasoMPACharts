@@ -75,7 +75,6 @@ Private Sub BuildChart
 	Chart.BeginUpdate
 	Chart.Title = "Nightfall Dark: Revenue"
 	Chart.ShowTitle = True
-	Chart.ChartType = Chart.CHART_LINE
 	Chart.XAxisPosition = Chart.XAXIS_BOTTOM
 	Chart.DrawValues = False
 	Chart.LegendEnabled = Chart.LEGEND_AUTO
@@ -87,8 +86,6 @@ Private Sub BuildChart
 	Chart.SubtitleSize = 13
 	Chart.BadgeBackgroundColor = 0xFF1E293B
 	Chart.BadgeTextColor = 0xFF2FB4B6
-	Chart.Title = "Nightfall Dark: Revenue"
-	Chart.ShowTitle = True
 	Chart.Subtitle = "Monthly, in k€"
 	Chart.ShowSubtitle = True
 	Chart.BadgeText = "+9.4%"

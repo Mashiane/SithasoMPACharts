@@ -88,8 +88,6 @@ Private Sub BuildChart
 	Chart.SubtitleSize = 13
 	Chart.BadgeBackgroundColor = 0xFF1E293B
 	Chart.BadgeTextColor = 0xFF2FB4B6
-	Chart.Title = "Nightfall Dark: Orders"
-	Chart.ShowTitle = True
 	Chart.Subtitle = "2025 to 2026"
 	Chart.ShowSubtitle = True
 	Chart.BarWidth = 0.55

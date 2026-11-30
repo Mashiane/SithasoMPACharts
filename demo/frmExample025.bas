@@ -81,7 +81,6 @@ Private Sub BuildChart
 	Chart.LegendEnabled = Chart.LEGEND_AUTO
 	Chart.XTitle = "Period"
 	Chart.YTitle = "Value"
-	Chart.DrawValues = True
 '
 	Dim DS0 As Int = Chart.AddDataSet("Orders", 0)
 	Chart.AddValues(DS0, Array As Double(14, 26, 19, 32))

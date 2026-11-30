@@ -78,10 +78,8 @@ Private Sub BuildChart
 	Chart.ChartType = Chart.CHART_COLUMN
 	Chart.XAxisPosition = Chart.XAXIS_BOTTOM
 	Chart.FitBars = True
-	Chart.LegendEnabled = Chart.LEGEND_AUTO
 	Chart.XTitle = "Period"
 	Chart.YTitle = "Quarterly Return"
-	Chart.DrawValues = True
 	Chart.LegendEnabled = Chart.LEGEND_HIDE
 '
 	Dim DS0 As Int = Chart.AddDataSet("Quarterly Return", 0)

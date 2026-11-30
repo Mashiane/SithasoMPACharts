@@ -83,7 +83,6 @@ Private Sub BuildChart
 	Chart.YTitle = "Value"
 	Chart.PillShape = True
 	Chart.BarWidth = 0.5
-	Chart.DrawValues = True
 	Chart.ValueFontSize = 10
 '
 	Dim DS0 As Int = Chart.AddDataSet("Conversion", 0)

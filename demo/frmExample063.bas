@@ -85,8 +85,6 @@ Private Sub BuildChart
 	Chart.TitleBold = True
 	Chart.TitleSize = 17
 	Chart.SubtitleSize = 13
-	Chart.Title = "Nightfall: Deal size"
-	Chart.ShowTitle = True
 	Chart.Subtitle = "By probability"
 	Chart.ShowSubtitle = True
 	Chart.AxisMinimum = 0

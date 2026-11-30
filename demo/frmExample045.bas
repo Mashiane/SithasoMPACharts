@@ -83,7 +83,6 @@ Private Sub BuildChart
 	Chart.XTitle = "Month"
 	Chart.YTitle = "Traffic (k)"
 	Chart.XLabelAngle = -90
-	Chart.YTitlePosition = Chart.YTITLE_LEFT
 '
 	Dim DS0 As Int = Chart.AddDataSet("Monthly Traffic", 0)
 	Chart.AddValues(DS0, Array As Double(120, 145, 180, 210, 260, 310, 290, 340, 390, 420, 460, 510))

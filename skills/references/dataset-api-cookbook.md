@@ -116,7 +116,6 @@ For scatter and bubble data, initialize the `List` and add typed entries in **as
 
 ```basic
 Chart.BeginUpdate
-Chart.ChartType = Chart.CHART_LINE
 Chart.XAxisPosition = Chart.XAXIS_BOTTOM
 Chart.DrawValues = False
 Chart.Title = "Monthly revenue"
@@ -189,10 +188,6 @@ Each `AddDataSetStack` call supplies one category's segments, in the same order 
 
 ```basic
 Chart.ChartType = Chart.CHART_PIE
-Chart.IsDonut = True                ' remove for a plain pie
-Chart.DrawEntryLabels = True
-Chart.DrawValues = True
-Chart.LegendEnabled = Chart.LEGEND_SHOW
 Chart.CenterText = "Total"
 
 Dim DS As Int = Chart.AddDataSet("Browser share", 0)
@@ -217,7 +212,6 @@ Chart.AddValues(DS, Array As Double(40, 65, 30, 50))
 
 ```basic
 Chart.ChartType = Chart.CHART_RADIAL
-Chart.RingLineCap = Chart.RING_CAP_ROUND
 Chart.CenterText = "72%"
 Chart.CenterSubtext = "Target progress"
 Chart.LegendEnabled = Chart.LEGEND_HIDE
@@ -321,8 +315,6 @@ do not imply correlation merely because the series overlap.
 ### 13. Realtime
 
 ```basic
-Chart.ChartType = Chart.CHART_LINE
-Chart.Animate = False
 Chart.DrawCirclesEnabled = False
 
 Dim DS As Int = Chart.AddDataSet("Live sensor", Colors.RGB(3, 169, 244))
@@ -341,7 +333,6 @@ Chart.ResetProperties
 Chart.BeginUpdate
 Chart.ChartType = Chart.CHART_RADIAL
 Chart.Title = "Completion"
-Chart.RingLineCap = Chart.RING_CAP_ROUND
 Dim DS As Int = Chart.AddDataSet("Completion", 0)
 Chart.AddLabels(Array As String("Completion"))
 Chart.AddValues(DS, Array As Double(72))

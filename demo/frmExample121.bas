@@ -77,11 +77,8 @@ Private Sub BuildChart
 	Chart.ShowTitle = True
 	Chart.ChartType = Chart.CHART_PIE
 	Chart.LegendEnabled = Chart.LEGEND_AUTO
-	Chart.IsDonut = True
 	Chart.UsePercentValues = True
-	Chart.DrawValues = True
 	Chart.CenterText = "SHARE"
-	Chart.DrawEntryLabels = True
 '
 	Dim DS0 As Int = Chart.AddDataSet("Share", 0)
 	Chart.AddValues(DS0, Array As Double(52, 24, 14, 30))

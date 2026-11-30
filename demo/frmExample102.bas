@@ -87,15 +87,12 @@ Private Sub BuildChart
 	Chart.SubtitleSize = 13
 	Chart.BadgeBackgroundColor = 0xFF1E293B
 	Chart.BadgeTextColor = 0xFF2FB4B6
-	Chart.Title = "Nightfall Dark: Budget"
-	Chart.ShowTitle = True
 	Chart.Subtitle = "Share of monthly spend"
 	Chart.ShowSubtitle = True
 	Chart.BarWidth = 0.5
 	Chart.BarCornerRadius = 11
 	Chart.BarGradient = True
 	Chart.DrawBarShadow = True
-	Chart.DrawValues = True
 	Chart.Decimals = 0
 	Chart.AxisSuffix = "%"
 	Chart.DrawAxisValues = False

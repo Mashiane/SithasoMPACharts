@@ -75,10 +75,8 @@ Private Sub BuildChart
 	Chart.BeginUpdate
 	Chart.Title = "Legend hidden"
 	Chart.ShowTitle = True
-	Chart.ChartType = Chart.CHART_LINE
 	Chart.XAxisPosition = Chart.XAXIS_BOTTOM
 	Chart.DrawValues = False
-	Chart.LegendEnabled = Chart.LEGEND_AUTO
 	Chart.XTitle = "Period"
 	Chart.YTitle = "Value"
 	Chart.LegendEnabled = Chart.LEGEND_HIDE

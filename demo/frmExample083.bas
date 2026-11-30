@@ -86,8 +86,6 @@ Private Sub BuildChart
 	Chart.TitleBold = True
 	Chart.TitleSize = 17
 	Chart.SubtitleSize = 13
-	Chart.Title = "Pastel: Orders"
-	Chart.ShowTitle = True
 	Chart.Subtitle = "2025 to 2026"
 	Chart.ShowSubtitle = True
 	Chart.BarWidth = 0.55

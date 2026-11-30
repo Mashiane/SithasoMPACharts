@@ -85,14 +85,11 @@ Private Sub BuildChart
 	Chart.TitleBold = True
 	Chart.TitleSize = 17
 	Chart.SubtitleSize = 13
-	Chart.Title = "Pastel: Growth"
-	Chart.ShowTitle = True
 	Chart.Subtitle = "Bars: users · line: revenue"
 	Chart.ShowSubtitle = True
 	Chart.BarWidth = 0.5
 	Chart.BarCornerRadius = 4
 	Chart.LineWidth = 3
-	Chart.CircleRadius = 4
 	Chart.LineMode = Chart.MODE_CUBIC_BEZIER
 	Chart.AxisMinimum = 0
 	Chart.AxisMaximum = 100

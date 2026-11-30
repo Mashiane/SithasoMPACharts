@@ -83,12 +83,9 @@ Private Sub BuildChart
 	Chart.SubtitleSize = 13
 	Chart.BadgeBackgroundColor = 0xFFCCFBF1
 	Chart.BadgeTextColor = 0xFF0F766E
-	Chart.Title = "Liberty: Sessions"
-	Chart.ShowTitle = True
 	Chart.Subtitle = "Last 30 days"
 	Chart.ShowSubtitle = True
 	Chart.Palette = Array As Int(0xFF2A6D82, 0xFF76AEAF, 0xFF88B4BB, 0xFF94D4D4, 0xFFCFF8F6)
-	Chart.IsDonut = True
 	Chart.HoleRadius = 72
 	Chart.TransparentCircleRadius = 0
 	Chart.DrawRoundedSlices = True

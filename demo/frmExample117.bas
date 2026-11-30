@@ -77,15 +77,12 @@ Private Sub BuildChart
 	Chart.ShowTitle = True
 	Chart.ChartType = Chart.CHART_RADIAL
 	Chart.DrawValues = False
-	Chart.LegendEnabled = Chart.LEGEND_AUTO
 	Chart.XTitle = "Period"
 	Chart.YTitle = "Value"
 	Chart.CenterText = "62%"
 	Chart.RadialDashed = True
 	Chart.CenterSubtext = "Average"
 	Chart.ValueFontSize = 11
-	Chart.LegendEnabled = Chart.LEGEND_SHOW
-	Chart.LegendPosition = Chart.LEGEND_BOTTOM
 '
 	Dim DS0 As Int = Chart.AddDataSet("CPU", 0)
 	Chart.AddValues(DS0, Array As Double(80))

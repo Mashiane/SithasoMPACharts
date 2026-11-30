@@ -85,8 +85,6 @@ Private Sub BuildChart
 	Chart.TitleBold = True
 	Chart.TitleSize = 17
 	Chart.SubtitleSize = 13
-	Chart.Title = "Pastel: Spend"
-	Chart.ShowTitle = True
 	Chart.Subtitle = "Stacked, in k€"
 	Chart.ShowSubtitle = True
 	Chart.Stacked = True
@@ -99,8 +97,6 @@ Private Sub BuildChart
 	Chart.AxisMinimum = 0
 	Chart.AxisMaximum = 100
 	Chart.LabelCount = 5
-	Chart.DrawValues = True
-	Chart.DrawWholeStack = True
 	Chart.DrawValueAboveBar = False
 	Chart.ValueFontSize = 9
 	Chart.ValueTextColor = 0xFF2C3E50

@@ -77,7 +77,6 @@ Private Sub BuildChart
 	Chart.ShowTitle = True
 	Chart.ChartType = Chart.CHART_RADIAL
 	Chart.DrawValues = False
-	Chart.LegendEnabled = Chart.LEGEND_AUTO
 	Chart.XTitle = "Period"
 	Chart.YTitle = "Value"
 	Chart.MaxAngle = 270
@@ -87,10 +86,6 @@ Private Sub BuildChart
 	Chart.RingEndLabels = True
 	Chart.ValueFontSize = 16
 	Chart.ValueAlign = Chart.VALUE_ALIGN_RIGHT
-	Chart.CenterText = ""
-	Chart.CenterSubtext = ""
-	Chart.LegendEnabled = Chart.LEGEND_SHOW
-	Chart.LegendPosition = Chart.LEGEND_BOTTOM
 '
 	Dim DS0 As Int = Chart.AddDataSet("Email", 0xFF1AB7EA)
 	Chart.AddValues(DS0, Array As Double(76))

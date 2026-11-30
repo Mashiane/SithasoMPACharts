@@ -50,10 +50,8 @@ Programmatic highlight:
 
 ```basic
 Chart.BeginUpdate
-Chart.DrawMarkers = True
 Chart.PillMarkerEnabled = True
 Chart.HighlightIndex = 3
-Chart.HighlightDataSetIndex = 0
 Chart.DashedHighlightLine = True
 Chart.EndUpdate
 ```
@@ -107,7 +105,7 @@ Chart.ZoomIn
 Chart.ZoomOut
 Chart.ResetZoom
 Chart.ZoomToCenter(1.5, 1.0)
-Chart.ZoomAnimated(1.5, 1.0, Chart.Width / 2, Chart.Height / 2, 300)
+Chart.ZoomAnimated(1.5, 1.0, 180dip, 150dip, 300)    ' Pass explicit center X/Y coordinates (Chart.Width/Height are not in XML)
 
 Chart.MoveViewTo(6, 50)
 Chart.MoveViewToX(6)
@@ -142,8 +140,6 @@ Entrance animation:
 
 ```basic
 Chart.Animate = True
-Chart.AnimationDuration = 650
-Chart.AnimationEasing = Chart.EASING_EASE_OUT_CUBIC
 ```
 
 - `AnimateXYEnabled` animates X and Y together.
@@ -158,8 +154,6 @@ For streaming, set `Animate = False`; a per-sample entrance animation competes w
 ## Realtime lifecycle
 
 ```basic
-Chart.ChartType = Chart.CHART_LINE
-Chart.Animate = False
 Dim DS As Int = Chart.AddDataSet("Live sensor", 0)
 
 ' Timer tick:

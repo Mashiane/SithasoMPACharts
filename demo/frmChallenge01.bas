@@ -73,7 +73,6 @@ End Sub
 
 Private Sub BuildChart
 	Chart.BeginUpdate
-	Chart.ChartType = Chart.CHART_LINE
 	Chart.XAxisPosition = Chart.XAXIS_BOTTOM
 	Chart.DrawValues = False
 	Dim DS0 As Int = Chart.AddDataSet("Steps", 0)

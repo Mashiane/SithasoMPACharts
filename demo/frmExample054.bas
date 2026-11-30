@@ -78,20 +78,15 @@ End Sub
 '
 Private Sub BuildChart
 	Chart.BeginUpdate
-	Chart.Title = "Realtime streaming"
-	Chart.ShowTitle = True
-	Chart.ChartType = Chart.CHART_LINE
 	Chart.XAxisPosition = Chart.XAXIS_BOTTOM
 	Chart.DrawValues = False
 	Chart.LegendEnabled = Chart.LEGEND_AUTO
 	Chart.XTitle = "Samples"
 	Chart.YTitle = "Voltage (mV)"
-	Chart.Animate = False
 	Chart.DrawCirclesEnabled = False
 	Chart.LineWidth = 2.5
 	Chart.AxisMinimum = 0
 	Chart.AxisMaximum = 100
-	Chart.DrawGrid = True
 	Chart.Title = "Realtime Live Feed"
 	Chart.ShowTitle = True
 	Chart.Subtitle = "Tap chart to Pause/Resume stream"

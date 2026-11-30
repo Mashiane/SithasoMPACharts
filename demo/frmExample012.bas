@@ -76,22 +76,17 @@ Private Sub BuildChart
 	Chart.Title = "Nightingale rose"
 	Chart.ShowTitle = True
 	Chart.ChartType = Chart.CHART_POLAR_AREA
-	Chart.LegendEnabled = Chart.LEGEND_AUTO
-	Chart.IsDonut = True
 	Chart.HoleRadius = 28
 	Chart.SliceCornerRadius = 8
 	Chart.PadAngle = 4
 	Chart.SliceGradient = True
 	Chart.CenterText = "ROSE"
 	Chart.CenterSubtext = "Petals"
-	Chart.DrawEntryLabels = True
-	Chart.DrawValues = True
 	Chart.ValueFontSize = 11
 	Chart.DrawWebEnabled = False
 	Chart.BadgeText = "ROSE"
 	Chart.BadgeBackgroundColor = Colors.RGB(233, 30, 99)
 	Chart.BadgeTextColor = Colors.White
-	Chart.LegendEnabled = Chart.LEGEND_SHOW
 	Chart.LegendDrawInside = True
 '
 	Dim DS0 As Int = Chart.AddDataSet("Visits", 0)

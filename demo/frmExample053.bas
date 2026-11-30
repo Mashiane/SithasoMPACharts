@@ -83,7 +83,6 @@ Private Sub BuildChart
 	Chart.YTitle = "Value"
 	Chart.AnimateXYEnabled = True
 	Chart.AnimationDuration = 1200
-	Chart.DrawValues = True
 '
 	Dim DS0 As Int = Chart.AddDataSet("Quarterly Revenue", Colors.RGB(103, 80, 164))
 	Chart.AddValues(DS0, Array As Double(35, 60, 48, 82))

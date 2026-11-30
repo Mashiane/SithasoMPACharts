@@ -77,15 +77,11 @@ Private Sub BuildChart
 	Chart.ShowTitle = True
 	Chart.ChartType = Chart.CHART_PIE
 	Chart.DrawHoleEnabled = False
-	Chart.LegendEnabled = Chart.LEGEND_AUTO
 	'
 	Chart.SliceCornerRadius = 6
 	Chart.PadAngle = 2
 	Chart.SliceGradient = True
-	Chart.DrawValues = True
-	Chart.DrawEntryLabels = True
 	Chart.ValueFontSize = 11
-	Chart.LegendEnabled = Chart.LEGEND_SHOW
 	'
 	Dim DataSetIndex As Int = Chart.AddDataSet("Browser share", 0)
 	Chart.AddLabels(Array As String("Chrome", "Safari", "Firefox", "Other"))

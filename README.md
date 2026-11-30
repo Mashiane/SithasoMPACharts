@@ -123,13 +123,14 @@ adb shell am start -n com.sithaso.mpacharts/.main
 | **Build Type** | Standard build (debug-key signed) |
 | **File Size** | 1,369,274 bytes (1.31 MB) |
 | **Minimum / Target SDK** | Android 6.0 (API 23) / Android 15 (API 35) |
-| **SHA-256 Checksum** | `457EFD5E6C17EA8C0E668245F84D3597CAAB5597B8AAC66900885C0F1E59AD82` |
+| **SHA-256 Checksum** | `6583FE454E2BD49F8329028BC41516F919AE71C44BCC2789F54EE04C27999E46` |
 
 ---
 
 ## Documentation, Support & Agent Skill
 
 - **B4X Forum Thread**: [SithasoMPACharts - a MPAndroidChart 4+ Wrap | B4X Programming Forum](https://www.b4x.com/android/forum/threads/sithasompacharts-a-mpandroidchart-4-wrap.172242/)
+- **AI Coding Skills Write-Up**: [How I Built and Tested AI Coding Skills for SithasoMPACharts | B4X Programming Forum](https://www.b4x.com/android/forum/threads/how-i-built-and-tested-ai-coding-skills-for-sithasompacharts.172692/)
 - **Developer Guide ([`book/`](./book/))**: Available in `EPUB`, `DOCX`, and `PDF` formats, covering the DataSet API with `169` embedded screenshots and diagrams.
 - **Coding Agent Skill ([`skills/`](./skills/))**: Copy [`skills/`](./skills/) into your coding agent's skills directory as `sithasompacharts/`. It targets the DataSet API, calls `ResetProperties` before reusing a chart, and aligns with the 133-example demo pack.
 

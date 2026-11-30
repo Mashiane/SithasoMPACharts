@@ -75,13 +75,11 @@ Private Sub BuildChart
 	Chart.BeginUpdate
 	Chart.Title = "Dashed lines"
 	Chart.ShowTitle = True
-	Chart.ChartType = Chart.CHART_LINE
 	Chart.XAxisPosition = Chart.XAXIS_BOTTOM
 	Chart.DrawValues = False
 	Chart.LegendEnabled = Chart.LEGEND_AUTO
 	Chart.XTitle = "Period"
 	Chart.YTitle = "Value"
-	Chart.LineMode = Chart.MODE_LINEAR
 	Chart.DrawCirclesEnabled = False
 '
 	Dim DS0 As Int = Chart.AddDataSet("Actual", 0)

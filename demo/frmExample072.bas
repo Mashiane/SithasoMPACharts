@@ -87,8 +87,6 @@ Private Sub BuildChart
 	Chart.SubtitleSize = 13
 	Chart.BadgeBackgroundColor = 0xFF00F0FF
 	Chart.BadgeTextColor = 0xFF080B10
-	Chart.Title = "Cyberpunk: Deal size"
-	Chart.ShowTitle = True
 	Chart.Subtitle = "By probability"
 	Chart.ShowSubtitle = True
 	Chart.AxisMinimum = 0

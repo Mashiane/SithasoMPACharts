@@ -87,8 +87,6 @@ Private Sub BuildChart
 	Chart.SubtitleSize = 13
 	Chart.BadgeBackgroundColor = 0xFFCCFBF1
 	Chart.BadgeTextColor = 0xFF0F766E
-	Chart.Title = "Liberty: Deal size"
-	Chart.ShowTitle = True
 	Chart.Subtitle = "By probability"
 	Chart.ShowSubtitle = True
 	Chart.AxisMinimum = 0

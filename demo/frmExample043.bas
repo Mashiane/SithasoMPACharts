@@ -75,7 +75,6 @@ Private Sub BuildChart
 	Chart.BeginUpdate
 	Chart.Title = "High density line"
 	Chart.ShowTitle = True
-	Chart.ChartType = Chart.CHART_LINE
 	Chart.XAxisPosition = Chart.XAXIS_BOTTOM
 	Chart.DrawValues = False
 	Chart.LegendEnabled = Chart.LEGEND_AUTO
@@ -83,7 +82,6 @@ Private Sub BuildChart
 	Chart.YTitle = "Value"
 	Chart.DrawCirclesEnabled = False
 	Chart.LineWidth = 1.5
-	Chart.LineMode = Chart.MODE_LINEAR
 '
 	Dim DS0 As Int = Chart.AddDataSet("Telemetry", Colors.RGB(0, 133, 119))
 	Dim HdList As List

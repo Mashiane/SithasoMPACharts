@@ -75,7 +75,6 @@ Private Sub BuildChart
 	Chart.BeginUpdate
 	Chart.Title = "Pastel: Revenue"
 	Chart.ShowTitle = True
-	Chart.ChartType = Chart.CHART_LINE
 	Chart.XAxisPosition = Chart.XAXIS_BOTTOM
 	Chart.DrawValues = False
 	Chart.LegendEnabled = Chart.LEGEND_AUTO
@@ -85,8 +84,6 @@ Private Sub BuildChart
 	Chart.TitleBold = True
 	Chart.TitleSize = 17
 	Chart.SubtitleSize = 13
-	Chart.Title = "Pastel: Revenue"
-	Chart.ShowTitle = True
 	Chart.Subtitle = "Monthly, in k€"
 	Chart.ShowSubtitle = True
 	Chart.BadgeText = "+9.4%"

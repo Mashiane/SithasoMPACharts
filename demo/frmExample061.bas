@@ -83,20 +83,16 @@ Private Sub BuildChart
 	Chart.TitleBold = True
 	Chart.TitleSize = 17
 	Chart.SubtitleSize = 13
-	Chart.Title = "Nightfall: Team profile"
-	Chart.ShowTitle = True
 	Chart.Subtitle = "Skills, 0 to 100"
 	Chart.ShowSubtitle = True
 	Chart.FillAlpha = 56
 	Chart.LineWidth = 2.5
-	Chart.DrawWebEnabled = True
 	Chart.WebLineWidth = 1
 	Chart.WebColor = 0xFF64748B
 	Chart.DrawAxisValues = False
 	Chart.AxisMinimum = 0
 	Chart.AxisMaximum = 100
 	Chart.LegendEnabled = Chart.LEGEND_SHOW
-	Chart.LegendPosition = Chart.LEGEND_BOTTOM
 	Chart.LegendFontSize = 11
 	Chart.LegendFormSize = 10
 '

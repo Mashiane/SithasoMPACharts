@@ -77,7 +77,6 @@ Private Sub BuildChart
 	Chart.ShowTitle = True
 	Chart.ChartType = Chart.CHART_RADIAL
 	Chart.DrawValues = False
-	Chart.LegendEnabled = Chart.LEGEND_AUTO
 	Chart.XTitle = "Period"
 	Chart.YTitle = "Value"
 	Chart.MaxAngle = 270

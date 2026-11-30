@@ -84,15 +84,10 @@ Private Sub BuildChart
 	Chart.ChartType = Chart.CHART_PIE
 	Chart.DrawHoleEnabled = False
 	Chart.LegendEnabled = Chart.LEGEND_AUTO
-	Chart.DrawEntryLabels = True
 	Chart.EntryLabelColor = Colors.RGB(51, 65, 85)
 	Chart.XValuePosition = Chart.VALUE_POS_OUTSIDE
-	Chart.YValuePosition = Chart.VALUE_POS_INSIDE
 	Chart.ValueLineColor = Colors.RGB(100, 116, 139)
-	Chart.ValueLineWidth = 1
 	Chart.ValueLinePart1Length = 0.2
-	Chart.ValueLinePart2Length = 0.4
-	Chart.DrawValues = True
 	Chart.ValueFontSize = 11
 	Chart.SetExtraOffsets(32, 8, 32, 8)
 	If Not(SliceTimer.IsInitialized) Then

@@ -85,15 +85,12 @@ Private Sub BuildChart
 	Chart.TitleBold = True
 	Chart.TitleSize = 17
 	Chart.SubtitleSize = 13
-	Chart.Title = "Nightfall: ACME Corp"
-	Chart.ShowTitle = True
 	Chart.Subtitle = "5 min candles"
 	Chart.ShowSubtitle = True
 	Chart.BadgeText = "+2.1%"
 	Chart.CandleIncreasingColor = 0xFF5DD39E
 	Chart.CandleDecreasingColor = 0xFFF97066
 	Chart.CandleIncreasingFill = True
-	Chart.CandleShadowWidth = 1.5
 	Chart.CandleBarSpace = 0.25
 	Chart.AxisMinimum = 80
 	Chart.AxisMaximum = 160

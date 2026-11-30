@@ -32,7 +32,6 @@ Do not write `Chart.DisableScroll = True`. The XML element determines B4A syntax
 
 ```basic
 Chart.BeginUpdate
-Chart.ChartType = Chart.CHART_LINE
 Chart.XAxisPosition = Chart.XAXIS_BOTTOM
 Chart.DrawValues = False
 Dim DS As Int = Chart.AddDataSet("Visitors", 0)
@@ -146,7 +145,6 @@ Chart.ResetProperties
 Chart.BeginUpdate
 Chart.ChartType = Chart.CHART_RADIAL
 Chart.Title = "Completion"
-Chart.RingLineCap = Chart.RING_CAP_ROUND
 Dim DS As Int = Chart.AddDataSet("Completion", 0)
 Chart.AddLabels(Array As String("Completion"))
 Chart.AddValues(DS, Array As Double(72))

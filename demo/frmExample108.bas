@@ -87,8 +87,6 @@ Private Sub BuildChart
 	Chart.SubtitleSize = 13
 	Chart.BadgeBackgroundColor = 0xFF1E293B
 	Chart.BadgeTextColor = 0xFF2FB4B6
-	Chart.Title = "Nightfall Dark: Deal size"
-	Chart.ShowTitle = True
 	Chart.Subtitle = "By probability"
 	Chart.ShowSubtitle = True
 	Chart.AxisMinimum = 0

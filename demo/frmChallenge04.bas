@@ -73,7 +73,6 @@ End Sub
 
 Private Sub BuildChart
 	Chart.BeginUpdate
-	Chart.ChartType = Chart.CHART_LINE
 	Chart.XAxisPosition = Chart.XAXIS_BOTTOM
 	Chart.ShowTitle = True
 	Chart.Title = "TITLE ROW → Title"
@@ -85,13 +84,8 @@ Private Sub BuildChart
 
 	Chart.XTitle = "X AXIS TITLE"
 	Chart.YTitle = "Y AXIS TITLE"
-	Chart.YTitlePosition = Chart.YTITLE_LEFT
 
-	Chart.LegendEnabled = Chart.LEGEND_SHOW
-	Chart.LegendPosition = Chart.LEGEND_BOTTOM
-	Chart.LegendDrawInside = False
 
-	Chart.DrawValues = True
 	Chart.ValueFontSize = 10
 
 	Dim DS0 As Int = Chart.AddDataSet("Revenue", 0)

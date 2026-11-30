@@ -46,6 +46,7 @@ The handbook targets v10.20; it is not proof that the user's installed library h
   - Stacked datasets: use the wrapper's stack-specific method and stack labels.
 - Keep dataset handles/identifiers and axis assignment explicit in multi-series, combo and dual-axis charts.
 - Confirm whether a property is a designer property, runtime property or method. Do not assume interchangeability.
+- Omit default-valued properties: do not set a property to a value that already matches the wrapper's default (or chart-family effective default) on a newly initialized or `ResetProperties` chart; only re-set a default value to override a prior `Theme` preset or previous setting.
 - Do not confuse Designer preview fields SampleLabels / SampleValues with runtime data.
 - If a requested capability is not exposed, explain the gap and propose a verified alternative. A raw Java escape hatch requires separate evidence and should not be presented as an ordinary wrapper call.
 

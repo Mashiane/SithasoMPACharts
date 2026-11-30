@@ -87,15 +87,12 @@ Private Sub BuildChart
 	Chart.SubtitleSize = 13
 	Chart.BadgeBackgroundColor = 0xFFCCFBF1
 	Chart.BadgeTextColor = 0xFF0F766E
-	Chart.Title = "Liberty: ACME Corp"
-	Chart.ShowTitle = True
 	Chart.Subtitle = "5 min candles"
 	Chart.ShowSubtitle = True
 	Chart.BadgeText = "+2.1%"
 	Chart.CandleIncreasingColor = 0xFF76AEAF
 	Chart.CandleDecreasingColor = 0xFF2A6D82
 	Chart.CandleIncreasingFill = True
-	Chart.CandleShadowWidth = 1.5
 	Chart.CandleBarSpace = 0.25
 	Chart.AxisMinimum = 80
 	Chart.AxisMaximum = 160

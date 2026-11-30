@@ -75,13 +75,11 @@ Private Sub BuildChart
 	Chart.BeginUpdate
 	Chart.Title = "Legend at bottom"
 	Chart.ShowTitle = True
-	Chart.ChartType = Chart.CHART_LINE
 	Chart.XAxisPosition = Chart.XAXIS_BOTTOM
 	Chart.DrawValues = False
 	Chart.LegendEnabled = Chart.LEGEND_AUTO
 	Chart.XTitle = "Period"
 	Chart.YTitle = "Value"
-	Chart.LegendPosition = Chart.LEGEND_BOTTOM
 '
 	Dim DS0 As Int = Chart.AddDataSet("North", 0)
 	Chart.AddValues(DS0, Array As Double(12, 18, 15, 26))

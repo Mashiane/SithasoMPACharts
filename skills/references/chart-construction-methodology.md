@@ -46,7 +46,7 @@ Translate the prompt into an implementation brief. Identify:
 
 Do not invent business meaning or silently transform data. Record assumptions and ask only for missing information that changes the design or correctness.
 
-Apply the non-negotiable rules in SKILL.md: wrapper APIs only, exact argument order, explicit dataset identity, no magic enum integers where constants exist, no false testing claims.
+Apply the non-negotiable rules in SKILL.md: wrapper APIs only, omit default-valued properties unless overriding an applied `Theme` or prior setting, exact argument order, explicit dataset identity, no magic enum integers where constants exist, no false testing claims.
 
 **Output:** a requirements checklist and unresolved questions.
 

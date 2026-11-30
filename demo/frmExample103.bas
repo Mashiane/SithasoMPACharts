@@ -83,12 +83,9 @@ Private Sub BuildChart
 	Chart.SubtitleSize = 13
 	Chart.BadgeBackgroundColor = 0xFF1E293B
 	Chart.BadgeTextColor = 0xFF2FB4B6
-	Chart.Title = "Nightfall Dark: Sessions"
-	Chart.ShowTitle = True
 	Chart.Subtitle = "Last 30 days"
 	Chart.ShowSubtitle = True
 	Chart.Palette = Array As Int(0xFF2FB4B6, 0xFFF97066, 0xFFF5B041, 0xFF8B7CF6, 0xFF5DD39E)
-	Chart.IsDonut = True
 	Chart.HoleRadius = 72
 	Chart.TransparentCircleRadius = 0
 	Chart.DrawRoundedSlices = True

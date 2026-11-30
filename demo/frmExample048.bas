@@ -75,15 +75,12 @@ Private Sub BuildChart
 	Chart.BeginUpdate
 	Chart.Title = "Multi-line straight"
 	Chart.ShowTitle = True
-	Chart.ChartType = Chart.CHART_LINE
 	Chart.XAxisPosition = Chart.XAXIS_BOTTOM
 	Chart.DrawValues = False
 	Chart.LegendEnabled = Chart.LEGEND_AUTO
 	Chart.XTitle = "Month"
 	Chart.YTitle = "Units Sold"
-	Chart.LineMode = Chart.MODE_LINEAR
 	Chart.LineWidth = 2.5
-	Chart.CircleRadius = 4
 '
 	Dim DS0 As Int = Chart.AddDataSet("Product A", Colors.RGB(33, 150, 243))
 	Chart.AddValues(DS0, Array As Double(28, 42, 35, 50, 58, 65))

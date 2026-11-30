@@ -85,20 +85,16 @@ Private Sub BuildChart
 	Chart.SubtitleSize = 13
 	Chart.BadgeBackgroundColor = 0xFF00F0FF
 	Chart.BadgeTextColor = 0xFF080B10
-	Chart.Title = "Cyberpunk: Team profile"
-	Chart.ShowTitle = True
 	Chart.Subtitle = "Skills, 0 to 100"
 	Chart.ShowSubtitle = True
 	Chart.FillAlpha = 56
 	Chart.LineWidth = 2.5
-	Chart.DrawWebEnabled = True
 	Chart.WebLineWidth = 1
 	Chart.WebColor = 0x5000F0FF
 	Chart.DrawAxisValues = False
 	Chart.AxisMinimum = 0
 	Chart.AxisMaximum = 100
 	Chart.LegendEnabled = Chart.LEGEND_SHOW
-	Chart.LegendPosition = Chart.LEGEND_BOTTOM
 	Chart.LegendFontSize = 11
 	Chart.LegendFormSize = 10
 '

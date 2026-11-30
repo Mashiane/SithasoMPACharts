@@ -78,10 +78,8 @@ Private Sub BuildChart
 	Chart.ChartType = Chart.CHART_BAR
 	Chart.XAxisPosition = Chart.XAXIS_BOTTOM
 	Chart.FitBars = True
-	Chart.LegendEnabled = Chart.LEGEND_AUTO
 	Chart.XTitle = "Value"
 	Chart.YTitle = "Category"
-	Chart.DrawValues = True
 	Chart.LegendEnabled = Chart.LEGEND_HIDE
 '
 	Dim DS0 As Int = Chart.AddDataSet("Trade Delta", 0)

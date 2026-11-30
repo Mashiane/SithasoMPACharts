@@ -149,6 +149,10 @@ Sub Chart_ValueSelected (SeriesIndex As Int, EntryIndex As Int, Value As Float)
 For `SithasoMPACharts` the verified event is
 `ValueSelected (SeriesIndex As Int, EntryIndex As Int, Value As Float)`.
 
+## Wrapper layout bounds (`Top`, `Left`, `Width`, `Height`)
+
+`SithasoMPACharts.xml` does not re-export `ViewWrapper` layout geometry properties (`Top`, `Left`, `Width`, `Height`) on the `SithasoMPACharts` type. Accessing `Chart.Top` or `Chart.Height` directly fails B4A compilation with `Unknown member: top`. Keep layout coordinates in local `Int` variables (`ChartTop`, `ChartHeight`) or wrap the view in a `B4XView` when reading bounds back.
+
 ## Activity safe areas
 
 For a portrait chart screen:

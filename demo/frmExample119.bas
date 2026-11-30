@@ -77,7 +77,6 @@ Private Sub BuildChart
 	Chart.ShowTitle = True
 	Chart.ChartType = Chart.CHART_RADIAL
 	Chart.DrawValues = False
-	Chart.LegendEnabled = Chart.LEGEND_AUTO
 	Chart.XTitle = "Period"
 	Chart.YTitle = "Value"
 	Chart.MaxAngle = 270
@@ -89,7 +88,6 @@ Private Sub BuildChart
 	Chart.CenterSubtext = "Battery"
 	Chart.ValueFontSize = 11
 	Chart.LegendEnabled = Chart.LEGEND_HIDE
-	Chart.LegendPosition = Chart.LEGEND_BOTTOM
 '
 	Dim DS0 As Int = Chart.AddDataSet("Battery", 0)
 	Chart.AddValues(DS0, Array As Double(78))
